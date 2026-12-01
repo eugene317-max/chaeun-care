@@ -1041,7 +1041,8 @@
   /* 화면을 열면 가장 먼저 보여줄 날 = 오늘 (달력 범위 밖이면 기존 기본값) */
   var INITIAL_DATE = TODAY_IN_RANGE ? TODAY : DEFAULT_DATE;
 
-  /* ── 어린이집 식단 (data/chaeun-meals-2026-11.json 중 11/25~11/27 · 11/30) ── */
+  /* ── 어린이집 식단 (11월: data/chaeun-meals-2026-11.json 중 11/25~11/27 · 11/30,
+       12월: data/chaeun-meals-2026-12.json 중 평일 전체 · 12/25 성탄절은 휴원) ── */
   var MEALS = {
     "2026-11-25": {
       morning_snack: "미숫가루, 우유",
@@ -1070,9 +1071,165 @@
       afternoon_snack: "빵(마들렌), 우유",
       calories_kcal: 475,
       protein_g: 22
+    },
+    "2026-12-01": {
+      morning_snack: "미숫가루, 우유",
+      lunch: ["수수밥", "물만둣국", "임연수엿장조림", "오이나물", "백깍두기"],
+      afternoon_snack: "치즈주먹밥",
+      calories_kcal: 504,
+      protein_g: 22
+    },
+    "2026-12-02": {
+      morning_snack: "떠먹는요거트",
+      lunch: ["뿌리채소영양밥&양념장", "우거지된장국", "쇠고기호박볶음", "백깍두기", "신선과일(바나나)"],
+      afternoon_snack: "잔치국수",
+      calories_kcal: 492,
+      protein_g: 22
+    },
+    "2026-12-03": {
+      morning_snack: "씨리얼, 우유",
+      lunch: ["흑미밥", "느타리버섯유부국", "당면찜닭", "잔멸치양파조림", "백깍두기"],
+      afternoon_snack: "찐(군)단호박, 둥굴레차",
+      calories_kcal: 457,
+      protein_g: 21
+    },
+    "2026-12-04": {
+      morning_snack: "경기도과일(배)",
+      lunch: ["백미밥", "미역국", "돼지고기채소볶음", "게살숙주무침", "백깍두기"],
+      afternoon_snack: "달걀스크램블, 우유",
+      calories_kcal: 461,
+      protein_g: 19
+    },
+    "2026-12-07": {
+      morning_snack: "신선과일(귤)",
+      lunch: ["백미밥", "시금치된장국", "함박스테이크&소스", "어묵파프리카무침", "백깍두기"],
+      afternoon_snack: "빵(치즈빵), 우유",
+      calories_kcal: 450,
+      protein_g: 20
+    },
+    "2026-12-08": {
+      morning_snack: "씨리얼, 우유",
+      lunch: ["차조밥", "북엇국", "쇠고기배추볶음", "호박나물", "백깍두기"],
+      afternoon_snack: "고구마채전",
+      calories_kcal: 511,
+      protein_g: 19
+    },
+    "2026-12-09": {
+      morning_snack: "과일요거트범벅",
+      lunch: ["백미밥", "들깨미역국", "고등어구이", "양배추나물", "백깍두기"],
+      afternoon_snack: "수제비",
+      calories_kcal: 510,
+      protein_g: 20
+    },
+    "2026-12-10": {
+      morning_snack: "신선과일(사과), 우유",
+      lunch: ["기장밥", "순살돈육감자탕", "채소달걀말이", "김구이", "백깍두기"],
+      afternoon_snack: "유부초밥",
+      calories_kcal: 501,
+      protein_g: 20
+    },
+    "2026-12-11": {
+      morning_snack: "경기도과일(샤인머스켓)",
+      lunch: ["백미밥", "청국장찌개", "돼지고기수육", "무채오이무침", "백깍두기"],
+      afternoon_snack: "찐(군)감자, 우유",
+      calories_kcal: 508,
+      protein_g: 20
+    },
+    "2026-12-14": {
+      morning_snack: "신선과일(토마토)",
+      lunch: ["백미밥", "맑은쇠고기육개장", "채소달걀찜", "브로콜리깨소스무침", "백깍두기"],
+      afternoon_snack: "빵(채소찐빵), 우유",
+      calories_kcal: 461,
+      protein_g: 22
+    },
+    "2026-12-15": {
+      morning_snack: "연두부&양념장",
+      lunch: ["흑미밥", "새우살양파국", "삼치구이", "도토리묵상추무침", "백깍두기"],
+      afternoon_snack: "로제소스스파게티",
+      calories_kcal: 505,
+      protein_g: 23
+    },
+    "2026-12-16": {
+      morning_snack: "신선과일(한라봉), 유아치즈",
+      lunch: ["돼지고기카레라이스", "두부미소된장국", "파프리카사과무침", "백깍두기", "마시는요거트"],
+      afternoon_snack: "찐만두",
+      calories_kcal: 479,
+      protein_g: 20
+    },
+    "2026-12-17": {
+      morning_snack: "씨리얼, 우유",
+      lunch: ["수수밥", "콩나물국", "쇠불고기", "시금치나물", "백깍두기"],
+      afternoon_snack: "어묵탕",
+      calories_kcal: 447,
+      protein_g: 20
+    },
+    "2026-12-18": {
+      morning_snack: "경기도과일(배)",
+      lunch: ["백미밥", "아욱된장국", "돼지고기우엉볶음", "양배추코울슬로", "백깍두기"],
+      afternoon_snack: "고구마맛탕, 우유",
+      calories_kcal: 502,
+      protein_g: 16
+    },
+    "2026-12-21": {
+      morning_snack: "연두부&양념장",
+      lunch: ["백미밥", "홍합살수제비국", "흰살생선조림", "오이무침", "백깍두기"],
+      afternoon_snack: "김가루주먹밥, 우유",
+      calories_kcal: 489,
+      protein_g: 22
+    },
+    "2026-12-22": {
+      morning_snack: "떠먹는요거트",
+      lunch: ["기장밥", "콩비지찌개", "쇠불고기", "숙주나물", "백깍두기"],
+      afternoon_snack: "빵(팥찐빵), 우유",
+      calories_kcal: 482,
+      protein_g: 20
+    },
+    "2026-12-23": {
+      morning_snack: "씨리얼, 우유",
+      lunch: ["백미밥", "새우살청경채국", "닭살버섯조림", "잔멸치볶음", "백깍두기"],
+      afternoon_snack: "굴소스볶음우동",
+      calories_kcal: 489,
+      protein_g: 23
+    },
+    "2026-12-24": {
+      morning_snack: "경기도과일(감귤)",
+      lunch: ["차조밥", "게살연두부국", "치즈돈가스&소스", "귤양상추샐러드", "백깍두기"],
+      afternoon_snack: "찐(군)감자, 우유",
+      calories_kcal: 448,
+      protein_g: 21
+    },
+    "2026-12-28": {
+      morning_snack: "신선과일(바나나)",
+      lunch: ["백미밥", "어묵국", "돼지고기굴소스조림", "시금치나물", "백깍두기"],
+      afternoon_snack: "빵(우유식빵&쨈), 우유",
+      calories_kcal: 444,
+      protein_g: 19
+    },
+    "2026-12-29": {
+      morning_snack: "미숫가루, 우유",
+      lunch: ["수수밥", "물만둣국", "오리불고기", "상추무침", "백깍두기"],
+      afternoon_snack: "치즈스틱",
+      calories_kcal: 509,
+      protein_g: 22
+    },
+    "2026-12-30": {
+      morning_snack: "유아치즈, 당근주스",
+      lunch: ["쇠고기콩나물밥&양념장", "호박된장국", "간장두부조림", "백깍두기", "신선과일(귤)"],
+      afternoon_snack: "빵(우유카스텔라), 둥굴레차",
+      calories_kcal: 477,
+      protein_g: 20
+    },
+    "2026-12-31": {
+      morning_snack: "씨리얼, 우유",
+      lunch: ["흑미밥", "조갯살뭇국", "찜닭", "청포묵숙주무침", "백깍두기"],
+      afternoon_snack: "찐(군)고구마, 보리차",
+      calories_kcal: 480,
+      protein_g: 18
     }
   };
-  var MEAL_MONTH_NOTE = "12월 식단표 등록 시 자동 반영 예정";
+  /* 휴원일 — 식단 대신 휴원 안내를 보여줘요 */
+  var MEAL_HOLIDAYS = { "2026-12-25": "성탄절" };
+  var MEAL_MONTH_NOTE = "이 날 식단표는 아직 없어요";
   var PENDING_NOTICE = "민용 님 일정 확인 전 · 등록 대기";
 
   /* ── 달력 셀: 일~토 요일 순서로 2026-11-22(일) ~ 2027-01-02(토), 6줄
@@ -1815,6 +1972,14 @@
     }
 
     $("autoBadge").classList.remove("live");
+    var holiday = MEAL_HOLIDAYS[date];
+    if (holiday) {
+      $("mealBody").innerHTML =
+        '<div class="meal-pending"><span class="ico" aria-hidden="true">🎄</span>' +
+          "<div><strong>" + holiday + " 휴원</strong>" +
+          "<span>어린이집이 쉬는 날이라 식단이 없어요.</span></div></div>";
+      return;
+    }
     if (st === "weekend") {
       $("mealBody").innerHTML =
         '<div class="meal-pending"><span class="ico" aria-hidden="true">🌿</span>' +
@@ -1825,7 +1990,7 @@
     $("mealBody").innerHTML =
       '<div class="meal-pending"><span class="ico" aria-hidden="true">🗓️</span>' +
         "<div><strong>" + MEAL_MONTH_NOTE + "</strong>" +
-        "<span>12월 식단표가 올라오면 이 자리에 그날 메뉴가 채워져요.</span></div></div>" +
+        "<span>어린이집에서 식단표가 올라오면 이 자리에 그날 메뉴가 채워져요.</span></div></div>" +
       '<div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>';
   }
 
