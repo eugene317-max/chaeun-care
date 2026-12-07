@@ -1011,8 +1011,8 @@
       memoExample: "12월 둘째 주 시작 — 낮잠이불·여분 옷 챙기기" },
     "2026-12-08": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
-    "2026-12-09": { rel: "", dropoff: "minyong", pickup: "minyong",
-      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+    "2026-12-09": { rel: "", dropoff: "minyong", pickup: "yujin",
+      evening: { kind: "free", who: "yujin" },
       memoExample: "여분 기저귀·물티슈 가방에 채워두기" },
     "2026-12-10": { rel: "", dropoff: "minyong", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
@@ -1020,7 +1020,7 @@
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 나들이 옷 미리 꺼내두기" }
   };
-  var NEED_DATES = ["2026-11-30", "2026-12-01", "2026-12-07", "2026-12-09"];
+  var NEED_DATES = ["2026-11-30", "2026-12-01", "2026-12-07"];
   var DEFAULT_DATE = "2026-11-25";   // 지난 날 기준 · 오늘이 달력 범위 밖일 때의 기본 날
   var LAST_DATE = "2026-12-31";      // 달력에서 실제로 고를 수 있는 마지막 날
 
@@ -1793,10 +1793,13 @@
       } else if (day && day.evening.kind === "plan") {
         flag = '<span class="flag ok" aria-hidden="true"></span>';
       }
-      var label = mdw(date) + (state.assign[date]
+      /* 서버에 남은 옛 찜이 있어도, 돌봄이 필요한 날(need·plan)에만 '돌봄 확정'으로 읽어요 */
+      var cares = day && (day.evening.kind === "need" || day.evening.kind === "plan");
+      var label = mdw(date) + (cares && state.assign[date]
         ? ", " + MEMBERS[state.assign[date]].name + " 돌봄 확정"
         : (day && day.evening.kind === "need" ? ", 돌봄 미정"
-          : (day && day.evening.kind === "plan" ? ", " + MEMBERS[day.evening.who].name + " 저녁 돌봄" : "")));
+          : (day && day.evening.kind === "plan" ? ", " + MEMBERS[day.evening.who].name + " 저녁 돌봄"
+            : (day && day.evening.kind === "free" ? ", 저녁 여유" : ""))));
       return '<button class="tab" type="button" aria-pressed="' + selected + '" ' +
         'aria-label="' + label + '" data-date="' + date + '">' +
         '<span class="w">' + WD[parseDate(date).getDay()] + "</span>" +
