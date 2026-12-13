@@ -601,13 +601,13 @@
   .wksw{display:flex;gap:6px;padding:2px 0 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .wksw::-webkit-scrollbar{display:none}
   .wksw button{
-    flex:1 0 76px;display:flex;flex-direction:column;align-items:center;gap:1px;
+    flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;
     padding:7px 6px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
     font-family:inherit;color:var(--ink-soft);cursor:pointer;
     transition:border-color .15s ease, box-shadow .15s ease;
   }
-  .wksw b{font-size:14px;font-weight:800;letter-spacing:-.02em}
-  .wksw span{font-size:12.5px;font-weight:700;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+  .wksw b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .wksw span{font-size:11.5px;font-weight:700;color:var(--ink-mute);font-variant-numeric:tabular-nums;white-space:nowrap}
   .wksw button[aria-pressed="true"]{
     border-color:var(--peach);background:linear-gradient(180deg,#FFFFFF 0%,#FFF3E9 100%);
     box-shadow:0 4px 12px rgba(240,112,90,.16);
@@ -1330,6 +1330,14 @@
     if (diff === 3) return "그다음 주";
     return "지난 주";
   }
+  /* 주 선택은 오늘 기준 지난 주 ~ 다다음 주 네 칸만 보여줘요 */
+  function visibleWeekIdx() {
+    var base = weekOf(TODAY);
+    if (base < 0) base = TODAY < WEEKS[0].dates[0] ? 0 : WEEKS.length - 1;
+    var out = [];
+    for (var i = Math.max(0, base - 1); i <= Math.min(WEEKS.length - 1, base + 2); i++) out.push(i);
+    return out;
+  }
   function weekOf(date) {
     for (var i = 0; i < WEEKS.length; i++) {
       if (WEEKS[i].dates.indexOf(date) >= 0) return i;
@@ -1842,16 +1850,14 @@
     }).join("");
   }
 
-  /* ── 주간 보기: 오늘 기준으로 이번 주 / 다음 주 / 다다음 주 고르기 ── */
+  /* ── 주간 보기: 오늘 기준으로 지난 주 / 이번 주 / 다음 주 / 다다음 주 고르기 ── */
   function renderWeekSwitch() {
     var el = $("weekSwitch");
-    el.innerHTML = WEEKS.map(function (w, i) {
+    el.innerHTML = visibleWeekIdx().map(function (i) {
+      var w = WEEKS[i];
       return '<button type="button" data-week="' + i + '" aria-pressed="' + (i === state.week) + '">' +
         "<b>" + weekLabel(i) + "</b><span>" + w.range + "</span></button>";
     }).join("");
-    /* 주가 다섯 개라 좁은 화면에서는 옆으로 밀어 봐요 — 고른 주가 가운데 오게 맞춰둬요 */
-    var on = el.querySelector('button[aria-pressed="true"]');
-    if (on) el.scrollLeft = Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2);
   }
 
   /* ── 주간 탭 (고른 주의 날짜만) ── */
@@ -2321,12 +2327,14 @@
     var view = btn.getAttribute("data-view");
     if (view === state.view) return;
     state.view = view;
-    /* 주간 보기는 보여줄 수 있는 주 안에서만 그려요 — 그 밖의 날을 보고 있었다면 가까운 주로 맞춰요 */
+    /* 주간 보기는 지난 주~다다음 주 네 칸만 그려요 — 그 밖의 날을 보고 있었다면 이번 주로 맞춰요 */
     if (view === "week") {
       var w = weekOf(state.current);
-      if (w < 0) {
-        var lastW = WEEKS[WEEKS.length - 1];
-        w = state.current > lastW.dates[lastW.dates.length - 1] ? WEEKS.length - 1 : 0;
+      var vis = visibleWeekIdx();
+      if (vis.indexOf(w) < 0) {
+        var base = weekOf(TODAY);
+        if (vis.indexOf(base) < 0) base = vis[0];
+        w = base;
         state.current = WEEKS[w].dates[0];
       }
       state.week = w;
