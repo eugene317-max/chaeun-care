@@ -560,6 +560,9 @@
   .cell.blank{min-height:50px;cursor:default}
   .cell.weekend{background:#F7F2EC}
   .cell.weekend .n{color:#A2947F}
+  /* 어린이집 쉬는 날(성탄절·가정학습주간)은 한결 흐리게 */
+  .cell.off{background:#F6F3EF}
+  .cell.off .n{color:#A89A88}
   .cell.need{background:#FDE7E7;border-color:#F7B9B9}
   .cell.need .n{color:#C22E33}
   .cell.need .dot{background:var(--red);box-shadow:0 0 0 3px rgba(222,59,64,.13);animation:cellPulse 2.6s ease-in-out infinite}
@@ -595,9 +598,10 @@
   .chip.plain{background:#FFFBF6;color:var(--ink-mute);border-color:var(--line);font-size:16px}
 
   /* ───── 주간 보기: 이번 주 / 다음 주 ───── */
-  .wksw{display:flex;gap:7px;padding:2px 0 9px}
+  .wksw{display:flex;gap:6px;padding:2px 0 9px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wksw::-webkit-scrollbar{display:none}
   .wksw button{
-    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;
+    flex:1 0 76px;display:flex;flex-direction:column;align-items:center;gap:1px;
     padding:7px 6px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;
     font-family:inherit;color:var(--ink-soft);cursor:pointer;
     transition:border-color .15s ease, box-shadow .15s ease;
@@ -755,7 +759,7 @@
   <header class="hero">
     <div class="hero-top">
       <span class="pill daycare">🏫 놀이세상어린이집</span>
-      <span class="pill week">2026.11.25 – 12.13</span>
+      <span class="pill week">2026.11.25 – 12.31</span>
     </div>
     <h1><span class="egg">🐣</span> 채은이 등하원<br>&amp; 식단 공유</h1>
 
@@ -972,7 +976,7 @@
   function mdw(s) { return md(s) + "(" + WD[parseDate(s).getDay()] + ")"; }
   function longDate(s) { var d = parseDate(s); return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
 
-  /* ── 등록된 일정 (11/25 ~ 12/11)
+  /* ── 등록된 일정 (11/25 ~ 12/24)
        가족 모두에게 보이는 건 '누가 언제 채은이를 보는지'뿐이에요.
        민용 님 상세 일정은 이 파일이 아니라 서버(chaeun_care_schedules)에서
        엄마·아빠 계정일 때만 불러와 그립니다.
@@ -980,7 +984,11 @@
        아빠(민용) 오전 10:00~13:00 강의가 있는 날은 할머니가 등원해요.
        12월 둘째 주(12/7~12/11)는 내일코칭 오전반이 12/4 종강이라 오전 반이 없어,
        민용 님이 오전 10:00~13:00 더빌드업 강의가 있는 화·금만 할머니가 등원해요.
-       금요일(11/27·12/4·12/11)은 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 봐요.
+       12월 셋째·넷째 주(12/14~12/24)는 민용 님 오전 강의(내일코칭 오전·더빌드업)가 있는
+       월·화·수·금은 할머니가 등원하고, 오전 강의가 없는 목요일만 아빠가 등원해요.
+       민용 님 저녁 19:00~22:00 강의가 있는 화·목은 17:30부터 돌봄이 필요해요.
+       금요일(11/27·12/4·12/11·12/18)은 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 봐요.
+       12/25(금)은 성탄절 휴원, 12/28~12/31은 가정학습주간이라 등하원·돌봄을 넣지 않아요.
        (저녁 담당 기본값이 정해진 날 = kind: "plan". 가족이 🔄 변경으로 바꾸면 그 값이 우선해요.) ── */
   var BASE = {
     "2026-11-25": { rel: "", dropoff: "yujin", pickup: "yujin",
@@ -1018,9 +1026,42 @@
       memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
     "2026-12-11": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
-      memoExample: "아빠가 저녁 봐요 — 나들이 옷 미리 꺼내두기" }
+      memoExample: "아빠가 저녁 봐요 — 나들이 옷 미리 꺼내두기" },
+    /* 12월 셋째 주 — 오전 강의가 있는 월·화·수·금은 할머니 등원,
+       저녁 19:00 강의가 있는 화요일은 17:30부터 돌봄이 필요해요 */
+    "2026-12-14": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "free", who: "minyong" },
+      memoExample: "12월 셋째 주 시작 — 낮잠이불·여분 옷 챙기기" },
+    "2026-12-15": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2026-12-16": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "free", who: "minyong" },
+      memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
+    "2026-12-17": { rel: "", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "아빠 등원·하원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2026-12-18": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "plan", who: "minyong" },
+      memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
+    /* 12월 넷째 주 — 12/24 는 어린이집 동요대회가 있는 날 */
+    "2026-12-21": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "free", who: "minyong" },
+      memoExample: "12월 넷째 주 시작 — 기저귀·물티슈 채워두기" },
+    "2026-12-22": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2026-12-23": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "free", who: "minyong" },
+      memoExample: "오늘은 여유 있는 날 — 목욕 타월 하나 더 챙기기" },
+    "2026-12-24": { rel: "동요대회", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "동요대회 날 — 저녁 돌봄 자리 확인해 주세요" }
   };
-  var NEED_DATES = ["2026-11-30", "2026-12-01", "2026-12-07"];
+  /* 저녁 돌봄이 필요한 날(민용 님 19:00 강의 날)은 BASE 의 evening.kind 로 정해져요 */
+  var NEED_DATES = Object.keys(BASE).filter(function (k) {
+    return BASE[k].evening && BASE[k].evening.kind === "need";
+  });
   var DEFAULT_DATE = "2026-11-25";   // 지난 날 기준 · 오늘이 달력 범위 밖일 때의 기본 날
   var LAST_DATE = "2026-12-31";      // 달력에서 실제로 고를 수 있는 마지막 날
 
@@ -1227,8 +1268,20 @@
       protein_g: 18
     }
   };
-  /* 휴원일 — 식단 대신 휴원 안내를 보여줘요 */
-  var MEAL_HOLIDAYS = { "2026-12-25": "성탄절" };
+  /* 어린이집 쉬는 날 — 등하원·돌봄 대신 쉬는 날 안내를 보여줘요
+     12/25 성탄절 휴원, 12/28~12/31 가정학습주간(1/2까지) */
+  var DAYCARE_OFF = {
+    "2026-12-25": { label: "성탄절", ico: "🎄",
+      note: "성탄절이라 어린이집이 쉬는 날이에요.<br>가족끼리 보내는 날이에요." },
+    "2026-12-28": { label: "가정학습주간", ico: "🏠",
+      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
+    "2026-12-29": { label: "가정학습주간", ico: "🏠",
+      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
+    "2026-12-30": { label: "가정학습주간", ico: "🏠",
+      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
+    "2026-12-31": { label: "가정학습주간", ico: "🏠",
+      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." }
+  };
   var MEAL_MONTH_NOTE = "이 날 식단표는 아직 없어요";
   var PENDING_NOTICE = "민용 님 일정 확인 전 · 등록 대기";
 
@@ -1251,15 +1304,32 @@
     return out;
   })();
 
-  /* ── 주간 보기 세 주: 이번 주(11/25~11/29) · 다음 주(11/30~12/6) · 다다음 주(12/7~12/13) ── */
+  /* ── 주간 보기: 월요일~일요일 주 단위. '이번 주' 이름은 오늘을 기준으로 매번 다시 붙여요 ── */
   var WEEKS = [
-    { label: "이번 주", range: "11/25 – 11/29",
+    { range: "11/25–29",
       dates: ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"] },
-    { label: "다음 주", range: "11/30 – 12/6",
+    { range: "11/30–12/6",
       dates: ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"] },
-    { label: "다다음 주", range: "12/7 – 12/13",
-      dates: ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"] }
+    { range: "12/7–13",
+      dates: ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"] },
+    { range: "12/14–20",
+      dates: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"] },
+    { range: "12/21–27",
+      dates: ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"] }
   ];
+  /* 그 주의 월요일 (주 이름을 오늘 기준으로 매길 때 써요) */
+  function mondayOf(date) {
+    var d = parseDate(date);
+    return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)));
+  }
+  function weekLabel(i) {
+    var diff = Math.round((parseDate(mondayOf(WEEKS[i].dates[0])) - parseDate(mondayOf(TODAY))) / 604800000);
+    if (diff === 0) return "이번 주";
+    if (diff === 1) return "다음 주";
+    if (diff === 2) return "다다음 주";
+    if (diff === 3) return "그다음 주";
+    return "지난 주";
+  }
   function weekOf(date) {
     for (var i = 0; i < WEEKS.length; i++) {
       if (WEEKS[i].dates.indexOf(date) >= 0) return i;
@@ -1692,8 +1762,9 @@
   /* 저녁 돌봄이 끝나는 때 — 시각이 아니라 '유진 퇴근 전까지'로 표기해요 */
   function timeRange(ev) { return ev.start + " ~ " + ev.endLabel; }
 
-  /* 날짜 상태: ok = 찜 확정, need = 돌봄 필요, plan = 담당 정해 둔 날, free = 저녁 여유, weekend = 주말, pending = 일정 등록 전 */
+  /* 날짜 상태: ok = 찜 확정, need = 돌봄 필요, plan = 담당 정해 둔 날, free = 저녁 여유, off = 어린이집 쉬는 날, weekend = 주말, pending = 일정 등록 전 */
   function statusOf(date) {
+    if (DAYCARE_OFF[date]) return "off";
     var info = BASE[date];
     if (info) {
       if (info.evening.kind === "need") return state.assign[date] ? "ok" : "need";
@@ -1707,7 +1778,7 @@
 
   /* 돌봄이 필요한 날 = 아직 아무도 찜하지 않은 날 */
   function openNeedDays() {
-    return NEED_DATES.filter(function (date) { return !state.assign[date]; });
+    return NEED_DATES.filter(function (date) { return !state.assign[date] && date >= TODAY; });
   }
 
   /* ── 상단 알림 ── */
@@ -1734,6 +1805,7 @@
   function cellLabel(c, st) {
     var base = md(c.date) + "(" + WD[c.dow] + ")";
     if (c.date === TODAY) base = "오늘 " + base;
+    if (st === "off") return base + " " + DAYCARE_OFF[c.date].label;
     if (st === "need") return base + " 돌봄 미정";
     if (st === "ok") return base + " " + MEMBERS[state.assign[c.date]].name + " 돌봄 확정";
     if (st === "plan") return base + " " + MEMBERS[BASE[c.date].evening.who].name + " 저녁 돌봄";
@@ -1770,12 +1842,16 @@
     }).join("");
   }
 
-  /* ── 주간 보기: 이번 주 / 다음 주 / 다다음 주 고르기 ── */
+  /* ── 주간 보기: 오늘 기준으로 이번 주 / 다음 주 / 다다음 주 고르기 ── */
   function renderWeekSwitch() {
-    $("weekSwitch").innerHTML = WEEKS.map(function (w, i) {
+    var el = $("weekSwitch");
+    el.innerHTML = WEEKS.map(function (w, i) {
       return '<button type="button" data-week="' + i + '" aria-pressed="' + (i === state.week) + '">' +
-        "<b>" + w.label + "</b><span>" + w.range + "</span></button>";
+        "<b>" + weekLabel(i) + "</b><span>" + w.range + "</span></button>";
     }).join("");
+    /* 주가 다섯 개라 좁은 화면에서는 옆으로 밀어 봐요 — 고른 주가 가운데 오게 맞춰둬요 */
+    var on = el.querySelector('button[aria-pressed="true"]');
+    if (on) el.scrollLeft = Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2);
   }
 
   /* ── 주간 탭 (고른 주의 날짜만) ── */
@@ -1827,6 +1903,7 @@
 
     var rel = "";
     if (day && day.rel) rel = '<span class="rel">' + day.rel + "</span>";
+    else if (st === "off") rel = '<span class="rel rel-quiet">' + DAYCARE_OFF[date].label + '</span>';
     else if (st === "weekend") rel = '<span class="rel rel-quiet">주말</span>';
     else if (st === "pending") rel = '<span class="rel rel-quiet">등록 대기</span>';
     parts.push('<div class="day-head"><h2>' + longDate(date) + " (" + WD[parseDate(date).getDay()] + ")</h2>" + rel + "</div>");
@@ -1842,6 +1919,13 @@
         '<div class="card-head wrap"><span class="card-title"><span class="ico">🌿</span>주말</span>' +
         '<span class="time-badge">어린이집 쉬는 날</span></div>' +
         '<p class="care-note" style="margin:0">가족끼리 보내는 날이에요.<br>준비물·컨디션 메모는 아래에 남길 수 있어요.</p>' +
+        "</section>");
+    } else if (st === "off") {
+      var off = DAYCARE_OFF[date];
+      parts.push('<section class="card care-free" aria-label="어린이집 쉬는 날">' +
+        '<div class="card-head wrap"><span class="card-title"><span class="ico">' + off.ico + '</span>' + off.label + '</span>' +
+        '<span class="time-badge">어린이집 쉬는 날</span></div>' +
+        '<p class="care-note" style="margin:0">' + off.note + '<br>준비물·컨디션 메모는 아래에 남길 수 있어요.</p>' +
         "</section>");
     } else if (st === "pending") {
       parts.push('<section class="card pending-card" aria-label="일정 등록 대기">' +
@@ -1959,7 +2043,18 @@
     var date = state.current;
     var st = statusOf(date);
     var meal = MEALS[date];
+    var off = DAYCARE_OFF[date];
     $("mealDateLine").textContent = mdw(date) + " · 만 1~2세반";
+
+    /* 성탄절·가정학습주간처럼 어린이집에 가지 않는 날은 식단 대신 쉬는 날 안내 */
+    if (off) {
+      $("autoBadge").classList.remove("live");
+      $("mealBody").innerHTML =
+        '<div class="meal-pending"><span class="ico" aria-hidden="true">' + off.ico + "</span>" +
+          "<div><strong>" + off.label + " · 어린이집 쉬는 날</strong>" +
+          "<span>이 날은 식단이 없어요.</span></div></div>";
+      return;
+    }
 
     if (meal) {
       $("autoBadge").classList.add("live");
@@ -1975,14 +2070,6 @@
     }
 
     $("autoBadge").classList.remove("live");
-    var holiday = MEAL_HOLIDAYS[date];
-    if (holiday) {
-      $("mealBody").innerHTML =
-        '<div class="meal-pending"><span class="ico" aria-hidden="true">🎄</span>' +
-          "<div><strong>" + holiday + " 휴원</strong>" +
-          "<span>어린이집이 쉬는 날이라 식단이 없어요.</span></div></div>";
-      return;
-    }
     if (st === "weekend") {
       $("mealBody").innerHTML =
         '<div class="meal-pending"><span class="ico" aria-hidden="true">🌿</span>' +
@@ -2234,10 +2321,14 @@
     var view = btn.getAttribute("data-view");
     if (view === state.view) return;
     state.view = view;
-    /* 주간 보기는 이번 주·다음 주·다다음 주를 보여줘서, 그 밖의 주를 보고 있었다면 이번 주 첫 날로 맞춰요 */
+    /* 주간 보기는 보여줄 수 있는 주 안에서만 그려요 — 그 밖의 날을 보고 있었다면 가까운 주로 맞춰요 */
     if (view === "week") {
       var w = weekOf(state.current);
-      if (w < 0) { w = 0; state.current = WEEKS[0].dates[0]; }
+      if (w < 0) {
+        var lastW = WEEKS[WEEKS.length - 1];
+        w = state.current > lastW.dates[lastW.dates.length - 1] ? WEEKS.length - 1 : 0;
+        state.current = WEEKS[w].dates[0];
+      }
       state.week = w;
     }
     renderAll();
