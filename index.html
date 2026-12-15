@@ -365,6 +365,123 @@
   .skeleton i:nth-child(1){width:72%} .skeleton i:nth-child(2){width:88%} .skeleton i:nth-child(3){width:54%}
   @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
+  /* ───── 체온 · 투약 기록 ───── */
+  .care-log-card{padding-top:16px}
+  .care-log-card .card-head{margin-bottom:0}
+  .care-add{
+    margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:34px;padding:6px 13px;border-radius:999px;
+    border:1.5px solid #F7CDB9;background:#FFF4EC;color:#AE4A2C;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    line-height:1;white-space:nowrap;cursor:pointer;
+    transition:transform .1s ease, background .15s ease;
+  }
+  .care-add:active{transform:scale(.96)}
+  .care-add:focus-visible{outline:3px solid #F7B9A6;outline-offset:2px}
+  .care-add[aria-expanded="true"]{border-color:var(--line);background:#fff;color:var(--ink-soft)}
+
+  /* 자동 계산 배지 (카드 위쪽 요약) */
+  .care-badges{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .care-badges:empty{display:none}
+  .care-badge{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;
+    padding:10px 13px 11px;border-radius:14px;line-height:1.5;word-break:keep-all;
+  }
+  .care-badge .lab{flex:none;font-size:13px;font-weight:800;letter-spacing:-.01em;opacity:.82}
+  .care-badge .line{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:1px 4px;font-size:14.5px;font-weight:700}
+  .care-badge .grp{white-space:nowrap}
+  .care-badge .big{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .care-badge .big .unit{font-size:14px;font-weight:700}
+  .care-badge .tail{font-size:13px;font-weight:700;opacity:.8}
+  .care-badge .line b{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .care-badge .line b.ok{color:#0E7A5A}
+  .care-badge .sep{opacity:.45;font-size:12px;margin-right:2px}
+  .care-badge .note{flex-basis:100%;font-size:12px;font-weight:700;opacity:.7}
+  .care-badge.temp{background:linear-gradient(150deg,#FFF5EE 0%,#FFE8DE 100%);border:1.5px solid #F8CDBF;color:#9E3E22}
+  .care-badge.med{background:linear-gradient(150deg,#F1FAF5 0%,#E2F4EA 100%);border:1.5px solid #B4E5D5;color:#176A54}
+
+  /* 입력 폼 — 아기 안고 한 손으로 빠르게 */
+  .care-form{margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line)}
+  .care-form [hidden]{display:none !important}
+  .care-form .memo-who{margin:14px 0 0;padding:0 1px}
+  .care-tabs{display:flex;gap:5px;padding:4px;background:#FFF6EC;border:1.5px solid var(--line);border-radius:15px}
+  .care-tab{
+    flex:1;min-height:42px;border:none;border-radius:11px;background:transparent;
+    color:var(--ink-mute);font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+  }
+  .care-tab[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .care-tab[aria-pressed="true"][data-mode="temp"]{color:#AE4A2C}
+  .care-tab[aria-pressed="true"][data-mode="med"]{color:#176A54}
+  .care-tab:focus-visible{outline:3px solid #F7B9A6;outline-offset:2px}
+  .care-row{display:flex;align-items:flex-end;gap:9px;margin-top:11px}
+  .care-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .care-field.time{flex:none;width:134px}
+  .care-field.grow{flex:1}
+  .care-field .k{font-size:12.5px;font-weight:800;color:var(--ink-mute);padding-left:2px}
+  .care-input{
+    width:100%;min-height:54px;padding:10px 13px;border-radius:14px;
+    border:1.5px solid var(--line);background:#FFFDF9;color:var(--ink);
+    font-family:inherit;font-size:20px;font-weight:800;letter-spacing:-.02em;
+  }
+  .care-input:focus{outline:none;border-color:var(--peach);box-shadow:0 0 0 4px rgba(255,181,155,.22)}
+  .care-input::placeholder{color:#C4B3A2;font-weight:600;letter-spacing:-.01em}
+  .care-input.num{-moz-appearance:textfield}
+  .care-input.num::-webkit-outer-spin-button,
+  .care-input.num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .care-now{
+    flex:none;min-height:54px;padding:0 15px;border-radius:14px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .care-now:active{transform:scale(.97)}
+  .care-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .care-chip{
+    display:inline-flex;align-items:center;gap:3px;min-height:38px;padding:6px 12px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1;
+    cursor:pointer;white-space:nowrap;
+  }
+  .care-chip:active{transform:scale(.96)}
+  .care-chip:focus-visible{outline:3px solid #F7B9A6;outline-offset:2px}
+  .care-chip.sym[aria-pressed="true"]{background:var(--pink-soft);border-color:#F6C9DC;color:#A83263}
+  .care-chip.drug[aria-pressed="true"]{background:var(--mint-soft);border-color:#B4E5D5;color:#166A54}
+  .care-save{
+    width:100%;min-height:54px;margin-top:12px;border:none;border-radius:15px;
+    background:linear-gradient(135deg,#FF8A6E 0%,#F0705A 100%);color:#fff;
+    font-family:inherit;font-size:18px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+    box-shadow:0 6px 14px rgba(240,112,90,.24);
+  }
+  .care-save:active{transform:scale(.985)}
+  .care-save:focus-visible{outline:3px solid #F7B9A6;outline-offset:2px}
+
+  /* 기록 타임라인 */
+  .care-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+  .care-list:empty{display:none}
+  .care-item{position:relative;display:flex;align-items:flex-start;gap:9px;padding:10px 24px 10px 1px}
+  .care-item + .care-item{border-top:1px solid #F7EDE2}
+  .care-item .when{
+    flex:none;width:46px;padding-top:3px;font-size:13.5px;font-weight:800;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .care-item .em{flex:none;font-size:16px;line-height:1.4;padding-top:2px}
+  .care-item .body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .care-item .val{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
+  .care-item .val .unit{font-size:14px;font-weight:700;color:var(--ink-soft);margin-left:1px}
+  .care-item .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:0}
+  .care-item .tag{
+    display:inline-flex;align-items:center;font-size:12px;font-weight:800;line-height:1.5;
+    padding:1px 8px;border-radius:999px;background:#FFF3E6;color:#8A5B04;white-space:nowrap;
+  }
+  .care-item .tag.cls{background:#E7F6EF;color:#1F7A60}
+  .care-item .tag.dose{background:#F3EEE8;color:#6B5C4E}
+  .care-item .del{
+    position:absolute;right:-2px;top:6px;
+    border:none;background:transparent;color:#BBA894;
+    font-size:16px;line-height:1;cursor:pointer;padding:6px 5px;border-radius:8px;
+  }
+  .care-item .del:hover{background:#F6EDE3;color:var(--ink-soft)}
+  .care-item .del:focus-visible{outline:3px solid #F7B9A6;outline-offset:1px}
+
   /* ───── 메모 ───── */
   .memo-example{
     display:flex;gap:10px;align-items:flex-start;
@@ -842,6 +959,74 @@
     <div class="auto-row"><span class="auto-badge" id="autoBadge">🤖 어린이집 식단 자동 연동</span></div>
     <p class="meal-date-line" id="mealDateLine"></p>
     <div id="mealBody"></div>
+  </section>
+
+  <section class="card care-log-card" id="careLogCard" aria-labelledby="careLogTitle">
+    <div class="card-head">
+      <span class="card-title" id="careLogTitle"><span class="ico">🌡️</span> 체온 · 투약 기록</span>
+      <button class="care-add" type="button" id="careAddBtn" aria-expanded="false" aria-controls="careForm">+ 기록하기</button>
+    </div>
+
+    <div class="care-badges" id="careBadges"></div>
+
+    <form class="care-form" id="careForm" autocomplete="off" hidden>
+      <div class="care-tabs" id="careTabs" role="group" aria-label="무엇을 기록할까요">
+        <button class="care-tab" type="button" data-mode="temp" aria-pressed="true">🌡️ 체온</button>
+        <button class="care-tab" type="button" data-mode="med" aria-pressed="false">💊 투약</button>
+      </div>
+
+      <div class="care-row">
+        <div class="care-field time">
+          <span class="k">시각</span>
+          <input class="care-input" id="careTime" type="time" aria-label="기록 시각">
+        </div>
+        <button class="care-now" type="button" id="careNowBtn">지금</button>
+      </div>
+
+      <div class="care-pane" id="carePaneTemp">
+        <div class="care-row">
+          <div class="care-field grow">
+            <span class="k">체온 (℃)</span>
+            <input class="care-input num" id="careTemp" type="number" inputmode="decimal" step="0.1" min="34" max="42" placeholder="38.5" aria-label="체온">
+          </div>
+        </div>
+        <div class="care-chips" id="careSymChips" role="group" aria-label="아이 상태">
+          <button class="care-chip sym" type="button" data-sym="잘 놈" aria-pressed="false">😴 잘 놈</button>
+          <button class="care-chip sym" type="button" data-sym="보챔" aria-pressed="false">😣 보챔</button>
+          <button class="care-chip sym" type="button" data-sym="처짐" aria-pressed="false">🫠 처짐</button>
+          <button class="care-chip sym" type="button" data-sym="오한" aria-pressed="false">🥶 오한</button>
+        </div>
+      </div>
+
+      <div class="care-pane" id="carePaneMed" hidden>
+        <div class="care-chips" id="careDrugBtns" role="group" aria-label="약 종류">
+          <button class="care-chip drug" type="button" data-drug="아세트아미노펜" aria-pressed="false">🍊 아세트아미노펜</button>
+          <button class="care-chip drug" type="button" data-drug="이부·덱시부프로펜" aria-pressed="false">🍇 이부·덱시부프로펜</button>
+          <button class="care-chip drug" type="button" data-drug="처방약" aria-pressed="false">🏥 처방약</button>
+          <button class="care-chip drug" type="button" data-drug="__custom__" aria-pressed="false">✏️ 직접입력</button>
+        </div>
+        <div class="care-row" id="careCustomRow" hidden>
+          <div class="care-field grow">
+            <span class="k">약 이름</span>
+            <input class="care-input" id="careDrugName" type="text" placeholder="예: 타이레놀 시럽" aria-label="약 이름">
+          </div>
+        </div>
+        <div class="care-row">
+          <div class="care-field grow">
+            <span class="k">용량 (선택)</span>
+            <input class="care-input" id="careDose" type="text" placeholder="예: 5ml" aria-label="용량">
+          </div>
+        </div>
+      </div>
+
+      <div class="memo-who" id="careWho">
+        <span class="memo-who-label" id="careWhoLabel">누가 기록하나요?</span>
+        <div class="memo-who-chips" id="careWhoChips" role="group" aria-label="기록한 사람 고르기"></div>
+      </div>
+      <button class="care-save" type="submit" id="careSaveBtn">체온 기록</button>
+    </form>
+
+    <ul class="care-list" id="careList"></ul>
   </section>
 
   <section class="card" aria-labelledby="memoTitle">
@@ -2093,7 +2278,8 @@
   /* ── 메모 ── */
   function renderMemo() {
     var date = state.current;
-    var list = state.memos[date] || [];
+    /* 체온·투약 기록(__CARE_LOG__:…)은 이 목록에 넣지 않아요 — 체온 카드에서 보여요 */
+    var list = (state.memos[date] || []).filter(function (m) { return !careIsLog(m) || !careDecode(m); });
     var day = BASE[date];
 
     $("memoExample").hidden = !(day && day.memoExample);
@@ -2119,6 +2305,309 @@
     }).join("");
   }
 
+  /* ── 🌡️ 체온 · 투약 기록 ──
+     새 테이블을 만들지 않고 chaeun_care_memos 를 그대로 써요.
+     text 가 __CARE_LOG__: 로 시작하면 이 카드에서만 보이고,
+     '오늘의 채은이 한 줄 메모' 목록에서는 빠집니다. */
+  var CARE_PREFIX = "__CARE_LOG__:";
+  var CARE_SYMPTOMS = ["잘 놈", "보챔", "처짐", "오한"];
+  var CARE_DRUGS = [
+    { id: "acetaminophen", label: "아세트아미노펜 계열",
+      keys: ["아세트아미노펜", "타이레놀", "세토펜", "챔프", "애니펜"] },
+    { id: "ibuprofen", label: "이부프로펜 계열",
+      keys: ["이부프로펜", "덱시부프로펜", "이부·덱시", "부루펜", "맥시부펜", "이지엔"] }
+  ];
+  var CARE_HOUR = 3600000;
+  var careUI = { open: false, mode: "temp", drug: "", custom: false, sym: null };
+
+  function careIsLog(m) {
+    return !!(m && typeof m.text === "string" && m.text.indexOf(CARE_PREFIX) === 0);
+  }
+
+  /* 한국 시간 기준 날짜 키 · 시각 */
+  function careDateKey(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return "";
+    try {
+      var p = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(dt);
+      var m = {};
+      for (var i = 0; i < p.length; i++) m[p[i].type] = p[i].value;
+      if (m.year && m.month && m.day) return m.year + "-" + m.month + "-" + m.day;
+    } catch (e) {}
+    return iso(dt);
+  }
+  function careClock(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(dt);
+    } catch (e) { return pad2(dt.getHours()) + ":" + pad2(dt.getMinutes()); }
+  }
+  function careNowClock() { return careClock(new Date()); }
+  function careNowKey() { return seoulToday(); }
+  function careDayShift(dateKey, days) {
+    var d = parseDate(dateKey);
+    return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + days));
+  }
+  /* "2026-12-16" + "03:30" → 한국 시간 그 시각의 밀리초 */
+  function careStamp(dateKey, tm) {
+    var t = Date.parse(dateKey + "T" + tm + ":00+09:00");
+    return isNaN(t) ? null : t;
+  }
+  function careNormTime(v) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(v || "").trim());
+    if (!m) return "";
+    var h = +m[1], mi = +m[2];
+    if (h > 23 || mi > 59) return "";
+    return pad2(h) + ":" + pad2(mi);
+  }
+  function careAgo(ts) {
+    var diff = Date.now() - ts;
+    if (diff < 0) return "";
+    if (diff < 60000) return "방금 전";
+    var min = Math.floor(diff / 60000);
+    if (min < 60) return min + "분 전";
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h < 24) return h + "시간" + (m ? " " + m + "분" : "") + " 전";
+    return Math.floor(h / 24) + "일 전";
+  }
+  /* 복용 가능 시각 표기 — 이미 지났으면 '지금 복용 가능'(오늘 볼 때만) */
+  function careUntil(ts, isToday) {
+    if (isToday && Date.now() >= ts) return "지금 복용 가능";
+    var when = careClock(new Date(ts));
+    if (isToday) {
+      var key = careDateKey(new Date(ts));
+      if (key !== careNowKey()) {
+        when = key === careDayShift(careNowKey(), 1) ? "내일 " + when : md(key) + " " + when;
+      }
+    }
+    return when + " 이후";
+  }
+
+  /* 저장된 메모 한 줄 → 이 카드의 기록 (아니면 null) */
+  function careDecode(m) {
+    if (!careIsLog(m)) return null;
+    var o = null;
+    try { o = JSON.parse(m.text.slice(CARE_PREFIX.length)); } catch (e) { return null; }
+    if (!o || (o.k !== "temp" && o.k !== "med")) return null;
+    var tm = careNormTime(o.tm) || careClock(m.created_at);
+    var out = {
+      id: m.id, k: o.k, tm: tm, created_at: m.created_at,
+      author_role: m.author_role || null, v: "", sym: [], drug: "", dose: "", cls: ""
+    };
+    if (o.k === "temp") {
+      out.v = o.v == null ? "" : String(o.v);
+      if (Array.isArray(o.sym)) {
+        out.sym = o.sym.filter(function (s) { return CARE_SYMPTOMS.indexOf(s) >= 0; });
+      }
+    } else {
+      out.drug = o.dr ? String(o.dr) : "";
+      /* cls 는 a(아세트아미노펜)·i(이부프로펜)로 짧게 적고, 긴 이름도 그대로 읽어요 */
+      var cls = String(o.cls || "");
+      if (cls === "a" || cls === "acetaminophen") out.cls = "acetaminophen";
+      else if (cls === "i" || cls === "ibuprofen") out.cls = "ibuprofen";
+      out.dose = o.ds ? String(o.ds) : "";
+    }
+    return out;
+  }
+
+  /* 그 날 기록 — 시간순 */
+  function careDay(dateKey) {
+    var out = [];
+    (state.memos[dateKey] || []).forEach(function (m) {
+      var r = careDecode(m);
+      if (!r) return;
+      r.date = dateKey;
+      r.ts = careStamp(dateKey, r.tm);
+      out.push(r);
+    });
+    out.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    return out;
+  }
+
+  /* 배지에 쓰는 창 — 오늘이면 최근 24시간(자정 넘긴 어젯밤 기록 포함), 다른 날은 그 날만 */
+  function careWindow(dateKey) {
+    var out = careDay(dateKey);
+    if (dateKey === careNowKey()) {
+      var now = Date.now();
+      careDay(careDayShift(dateKey, -1)).forEach(function (r) {
+        if (r.ts && now - r.ts <= 24 * CARE_HOUR && r.ts <= now + 60000) out.push(r);
+      });
+      out.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    }
+    return out;
+  }
+
+  function careDrugClass(name) {
+    var s = String(name || "");
+    for (var i = 0; i < CARE_DRUGS.length; i++) {
+      for (var j = 0; j < CARE_DRUGS[i].keys.length; j++) {
+        if (s.indexOf(CARE_DRUGS[i].keys[j]) >= 0) return CARE_DRUGS[i].id;
+      }
+    }
+    return "";
+  }
+  function careClassLabel(id) {
+    for (var i = 0; i < CARE_DRUGS.length; i++) if (CARE_DRUGS[i].id === id) return CARE_DRUGS[i].label;
+    return "";
+  }
+
+  function careWhoBadge(roleId) {
+    if (!roleId || !ROLE_BY_ID[roleId]) return "";
+    var mem = MEMBERS[roleId], r = ROLE_BY_ID[roleId];
+    return '<span class="who ' + roleId + '">' +
+      (mem ? mem.emoji + " " + mem.name : r.emoji + " " + r.label) + "</span>";
+  }
+
+  /* 카드 위쪽 자동 계산 배지 */
+  function careBadgeHtml(dateKey, recs) {
+    var isToday = dateKey === careNowKey();
+    var lastTemp = null, lastMed = null;
+    recs.forEach(function (r) {
+      if (!r.ts) return;
+      if (r.k === "temp" && r.v !== "" && (!lastTemp || r.ts > lastTemp.ts)) lastTemp = r;
+      if (r.k === "med" && r.cls && (!lastMed || r.ts > lastMed.ts)) lastMed = r;
+    });
+    var today = careNowKey();
+
+    var html = "";
+    if (lastTemp) {
+      var tail = isToday ? careAgo(lastTemp.ts) : lastTemp.tm;
+      html += '<span class="care-badge temp">' +
+        '<span class="lab">🌡️ 마지막 체온</span>' +
+        '<span class="line"><b class="big">' + escapeHtml(lastTemp.v) + '<span class="unit">℃</span></b>' +
+          (tail ? '<span class="tail">' + escapeHtml(tail) + "</span>" : "") + "</span>" +
+        "</span>";
+    }
+    if (lastMed) {
+      var sameAt = lastMed.ts + 4 * CARE_HOUR;   /* 같은 계열은 4시간 뒤부터 */
+      var crossAt = lastMed.ts + 2 * CARE_HOUR;  /* 다른 계열로 바꿔 먹을 땐 2시간 뒤부터 */
+      var line;
+      if (isToday && Date.now() >= sameAt) {
+        line = '<b class="ok">지금 복용 가능</b>';
+      } else if (isToday && Date.now() >= crossAt) {
+        line = '<b class="ok">다른 계열은 지금 가능</b>' +
+          '<span class="grp"><span class="sep">·</span> 같은 계열 <b>' + escapeHtml(careUntil(sameAt, isToday)) + "</b></span>";
+      } else {
+        line = '<span class="grp">같은 계열 <b>' + escapeHtml(careUntil(sameAt, isToday)) + "</b></span>" +
+          '<span class="grp"><span class="sep">·</span> 다른 계열 <b>' + escapeHtml(careUntil(crossAt, isToday)) + "</b></span>";
+      }
+      html += '<span class="care-badge med">' +
+        '<span class="lab">💊 해열제 다음 복용</span>' +
+        '<span class="line">' + line + "</span>" +
+        '<span class="note">' + escapeHtml(lastMed.drug) + " " +
+          escapeHtml(isToday && lastMed.date !== today ? "어제 " + lastMed.tm : lastMed.tm) + " 투약" +
+          (lastMed.cls ? " · " + escapeHtml(careClassLabel(lastMed.cls)) : "") + "</span>" +
+        "</span>";
+    }
+    return html;
+  }
+
+  function renderCareLog() {
+    var dateKey = state.current;
+    var list = careDay(dateKey);
+    var win = careWindow(dateKey);
+    var badges = $("careBadges"), ul = $("careList");
+    if (!badges || !ul) return;
+
+    /* 기록이 하나도 없는 날은 얇게 -- 배지·타임라인 없이 제목과 버튼만 */
+    badges.innerHTML = win.length ? careBadgeHtml(dateKey, win) : "";
+
+    ul.innerHTML = list.map(function (r) {
+      var badge = careWhoBadge(r.author_role);
+      var ico, body;
+      if (r.k === "temp") {
+        ico = "🌡️";
+        body = '<span class="val">' + escapeHtml(r.v) + '<span class="unit">℃</span></span>' +
+          '<span class="meta">' + badge +
+          r.sym.map(function (s) { return '<span class="tag">' + escapeHtml(s) + "</span>"; }).join("") +
+          "</span>";
+      } else {
+        ico = "💊";
+        body = '<span class="val">' + escapeHtml(r.drug) + "</span>" +
+          '<span class="meta">' + badge +
+          (r.dose ? '<span class="tag dose">' + escapeHtml(r.dose) + "</span>" : "") +
+          (r.cls ? '<span class="tag cls">' + escapeHtml(careClassLabel(r.cls)) + "</span>" : "") +
+          "</span>";
+      }
+      return '<li class="care-item ' + r.k + '">' +
+        '<span class="when">' + escapeHtml(r.tm) + "</span>" +
+        '<span class="em" aria-hidden="true">' + ico + "</span>" +
+        '<div class="body">' + body + "</div>" +
+        '<button class="del" type="button" data-care-del="' + escapeHtml(r.id) + '" aria-label="' +
+          escapeHtml(r.tm) + ' 기록 삭제">✕</button>' +
+        "</li>";
+    }).join("");
+  }
+
+  /* ── 입력 폼 ── */
+  function careApplyMode() {
+    var tp = $("carePaneTemp"), mp = $("carePaneMed");
+    if (tp) tp.hidden = careUI.mode !== "temp";
+    if (mp) mp.hidden = careUI.mode !== "med";
+    var tabs = document.querySelectorAll("#careTabs .care-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute("aria-pressed", tabs[i].getAttribute("data-mode") === careUI.mode ? "true" : "false");
+    }
+    var b = $("careSaveBtn");
+    if (b) b.textContent = careUI.mode === "temp" ? "체온 기록" : "투약 기록";
+  }
+  function careApplySym() {
+    var chips = document.querySelectorAll("#careSymChips .care-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-sym") === careUI.sym ? "true" : "false");
+    }
+  }
+  function careApplyDrug() {
+    var picked = careUI.custom ? "__custom__" : careUI.drug;
+    var chips = document.querySelectorAll("#careDrugBtns .care-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-drug") === picked ? "true" : "false");
+    }
+    var row = $("careCustomRow");
+    if (row) row.hidden = !careUI.custom;
+  }
+  function careResetForm() {
+    careUI.mode = "temp";
+    careUI.sym = null;
+    careUI.custom = false;
+    careUI.drug = "";
+    var t = $("careTime"); if (t) t.value = careNowClock();
+    var v = $("careTemp"); if (v) v.value = "";
+    var n = $("careDrugName"); if (n) n.value = "";
+    var d = $("careDose"); if (d) d.value = "";
+    careApplyMode();
+    careApplySym();
+    careApplyDrug();
+  }
+  function careSetOpen(open) {
+    careUI.open = !!open;
+    var form = $("careForm"), btn = $("careAddBtn");
+    if (form) form.hidden = !careUI.open;
+    if (btn) {
+      btn.setAttribute("aria-expanded", careUI.open ? "true" : "false");
+      btn.textContent = careUI.open ? "닫기" : "+ 기록하기";
+    }
+    if (careUI.open) careResetForm();
+  }
+  function doAddCareLog(dateKey, rec) {
+    var payload = { k: rec.k, tm: rec.tm };
+    if (rec.k === "temp") {
+      payload.v = String(rec.v);
+      if (rec.sym && rec.sym.length) payload.sym = rec.sym;
+    } else {
+      payload.dr = rec.drug;
+      if (rec.cls) payload.cls = rec.cls === "ibuprofen" ? "i" : "a";
+      if (rec.dose) payload.ds = rec.dose;
+    }
+    doAddMemo(dateKey, CARE_PREFIX + JSON.stringify(payload));
+    renderCareLog();
+  }
+
   /* ── 메모 작성자(누가 남겼는지) ──
      로그인한 역할이 있으면 그 이름을 쓰고, 로그인 전이면 이 기기에서 한 번 고른 이름을 기억해요.
      저장은 chaeun_care_memos.author_role 에 그대로 들어가고, 예전 메모는 비어 있어도 괜찮아요. */
@@ -2140,13 +2629,18 @@
   }
   function renderWriter() {
     var box = $("memoWhoChips"), label = $("memoWhoLabel");
-    if (!box) return;
-    box.innerHTML = WHO_ORDER.map(function (id) {
+    var html = WHO_ORDER.map(function (id) {
       var m = MEMBERS[id];
       if (!m) return "";
       return '<button class="who-chip ' + id + '" type="button" data-who="' + id + '" ' +
         'aria-pressed="' + (author.sel === id) + '">' + m.emoji + " " + m.name + "</button>";
     }).join("");
+    if (box) box.innerHTML = html;
+    /* 체온·투약 폼도 같은 사람을 고르도록 같이 맞춰요 */
+    var careBox = $("careWhoChips");
+    if (careBox) careBox.innerHTML = html;
+    var careLabel = $("careWhoLabel");
+    if (careLabel) careLabel.textContent = author.sel ? "내 이름" : "누가 기록하나요?";
     if (label) label.textContent = author.sel ? "내 이름" : "누가 남겼나요?";
   }
   function setAuthor(id) {
@@ -2158,14 +2652,14 @@
     if (box) box.classList.remove("need");
     renderWriter();
   }
-  function needAuthor() {
-    var box = $("memoWho");
+  function needAuthor(target) {
+    var box = typeof target === "string" ? $(target) : (target || $("memoWho"));
     if (box) {
       box.classList.add("need");
       setTimeout(function () { box.classList.remove("need"); }, 2800);
       try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
     }
-    toast("누가 남긴 메모인지 이름을 먼저 골라 주세요");
+    toast("누가 남긴 건지 이름을 먼저 골라 주세요");
   }
   /* 로그인 역할이 있으면 그 이름을 기본으로 (이 기기에서 직접 고른 이름은 그대로 둬요) */
   function syncAuthorFromLogin() {
@@ -2190,6 +2684,7 @@
     renderTodayBtn();
     renderPanel();
     renderMeal();
+    renderCareLog();
     renderMemo();
     renderWriter();
     /* 시트를 열어둔 채 가족이 다른 사람을 정했으면 라벨도 같이 맞춰요 */
@@ -2440,6 +2935,96 @@
     var btn = e.target.closest("[data-who]");
     if (!btn) return;
     setAuthor(btn.getAttribute("data-who"));
+  });
+
+  /* ── 🌡️ 체온 · 투약 기록 ── */
+  $("careAddBtn").addEventListener("click", function () {
+    careSetOpen(!careUI.open);
+  });
+
+  $("careTabs").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-mode]");
+    if (!btn) return;
+    careUI.mode = btn.getAttribute("data-mode") === "med" ? "med" : "temp";
+    careApplyMode();
+  });
+
+  $("careNowBtn").addEventListener("click", function () {
+    var t = $("careTime");
+    if (t) t.value = careNowClock();
+    toast("지금 시각으로 맞췄어요");
+  });
+
+  $("careSymChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-sym]");
+    if (!btn) return;
+    var v = btn.getAttribute("data-sym");
+    careUI.sym = careUI.sym === v ? null : v;
+    careApplySym();
+  });
+
+  $("careDrugBtns").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-drug]");
+    if (!btn) return;
+    var v = btn.getAttribute("data-drug");
+    careUI.custom = v === "__custom__";
+    careUI.drug = careUI.custom ? "" : v;
+    careApplyDrug();
+    if (careUI.custom) {
+      var n = $("careDrugName");
+      if (n) { try { n.focus(); } catch (err) {} }
+    }
+  });
+
+  $("careWhoChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-who]");
+    if (!btn) return;
+    setAuthor(btn.getAttribute("data-who"));
+  });
+
+  $("careForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var tm = careNormTime($("careTime").value);
+    if (!tm) {
+      toast("시각을 먼저 골라 주세요");
+      try { $("careTime").focus(); } catch (err) {}
+      return;
+    }
+    if (!author.sel && !auth.role) { needAuthor("careWho"); return; }
+
+    if (careUI.mode === "temp") {
+      var raw = String($("careTemp").value || "").replace(",", ".").trim();
+      var v = parseFloat(raw);
+      if (isNaN(v)) {
+        toast("체온을 숫자로 적어 주세요 · 예: 38.5");
+        try { $("careTemp").focus(); } catch (err2) {}
+        return;
+      }
+      if (v >= 100 && v < 1000) v = v / 10;          /* 385 → 38.5 */
+      if (v < 34 || v > 42) { toast("체온은 34.0~42.0 사이로 적어 주세요"); return; }
+      var val = String(Math.round(v * 10) / 10);
+      doAddCareLog(state.current, { k: "temp", tm: tm, v: val, sym: careUI.sym ? [careUI.sym] : [] });
+      toast("체온 " + val + "℃ 기록했어요 · 가족에게 바로 보여요");
+    } else {
+      var name = careUI.custom ? String($("careDrugName").value || "").trim() : careUI.drug;
+      if (!name) { toast(careUI.custom ? "약 이름을 적어 주세요" : "약 종류를 먼저 골라 주세요"); return; }
+      var dose = String($("careDose").value || "").trim();
+      doAddCareLog(state.current, { k: "med", tm: tm, drug: name, cls: careDrugClass(name), dose: dose });
+      toast(name + " 투약을 기록했어요 · 가족에게 바로 보여요");
+    }
+    careResetForm();
+    careSetOpen(false);
+  });
+
+  $("careList").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-care-del]");
+    if (!del) return;
+    var id = del.getAttribute("data-care-del");
+    if (!id) return;
+    if (!window.confirm("이 기록을 지울까요?\n가족 모두에게서 사라져요.")) return;
+    doDelMemo(state.current, id);
+    renderCareLog();
+    toast("기록을 지웠어요");
   });
 
   /* 공용 DB 를 실수로 날리지 않도록 '보고 있던 화면'만 처음으로 되돌립니다 */
