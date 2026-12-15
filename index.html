@@ -711,6 +711,9 @@
   /* 어린이집 쉬는 날(성탄절·가정학습주간)은 한결 흐리게 */
   .cell.off{background:#F6F3EF}
   .cell.off .n{color:#A89A88}
+  /* 가정보육(집에서 보내는 날) — 등원·하원 대신 조용한 표시 */
+  .cell.home{background:#F0F6F2}
+  .cell.home .n{color:#4E7161}
   .cell.need{background:#FDE7E7;border-color:#F7B9B9}
   .cell.need .n{color:#C22E33}
   .cell.need .dot{background:var(--red);box-shadow:0 0 0 3px rgba(222,59,64,.13);animation:cellPulse 2.6s ease-in-out infinite}
@@ -1212,6 +1215,7 @@
        민용 님 저녁 19:00~22:00 강의가 있는 화·목은 17:30부터 돌봄이 필요해요.
        금요일(11/27·12/4·12/11·12/18)은 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 봐요.
        12/25(금)은 성탄절 휴원, 12/28~12/31은 가정학습주간이라 등하원·돌봄을 넣지 않아요.
+       12/16(수)은 가정보육(HOME_CARE)이라 등원·하원 칸 대신 '가정보육'으로 보여줘요.
        (저녁 담당 기본값이 정해진 날 = kind: "plan". 가족이 🔄 변경으로 바꾸면 그 값이 우선해요.) ── */
   var BASE = {
     "2026-11-25": { rel: "", dropoff: "yujin", pickup: "yujin",
@@ -1504,6 +1508,13 @@
       note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
     "2026-12-31": { label: "가정학습주간", ico: "🏠",
       note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." }
+  };
+  /* 가정보육 — 어린이집에 가지 않고 집에서 보내는 날
+     12/16(수) 가정보육. 가족이 함께 보는 화면이라 사유는 적지 않고,
+     등원·하원 칸 대신 '가정보육'만 보여줘요(저녁 돌봄·체온·투약은 그대로). */
+  var HOME_CARE = {
+    "2026-12-16": { label: "가정보육", ico: "🏠",
+      note: "오늘은 어린이집에 가지 않고 집에서 보내요." }
   };
   var MEAL_MONTH_NOTE = "이 날 식단표는 아직 없어요";
   var PENDING_NOTICE = "민용 님 일정 확인 전 · 등록 대기";
@@ -1993,9 +2004,10 @@
   /* 저녁 돌봄이 끝나는 때 — 시각이 아니라 '유진 퇴근 전까지'로 표기해요 */
   function timeRange(ev) { return ev.start + " ~ " + ev.endLabel; }
 
-  /* 날짜 상태: ok = 찜 확정, need = 돌봄 필요, plan = 담당 정해 둔 날, free = 저녁 여유, off = 어린이집 쉬는 날, weekend = 주말, pending = 일정 등록 전 */
+  /* 날짜 상태: ok = 찜 확정, need = 돌봄 필요, plan = 담당 정해 둔 날, free = 저녁 여유, off = 어린이집 쉬는 날, home = 가정보육, weekend = 주말, pending = 일정 등록 전 */
   function statusOf(date) {
     if (DAYCARE_OFF[date]) return "off";
+    if (HOME_CARE[date]) return "home";
     var info = BASE[date];
     if (info) {
       if (info.evening.kind === "need") return state.assign[date] ? "ok" : "need";
@@ -2037,6 +2049,7 @@
     var base = md(c.date) + "(" + WD[c.dow] + ")";
     if (c.date === TODAY) base = "오늘 " + base;
     if (st === "off") return base + " " + DAYCARE_OFF[c.date].label;
+    if (st === "home") return base + " " + HOME_CARE[c.date].label;
     if (st === "need") return base + " 돌봄 미정";
     if (st === "ok") return base + " " + MEMBERS[state.assign[c.date]].name + " 돌봄 확정";
     if (st === "plan") return base + " " + MEMBERS[BASE[c.date].evening.who].name + " 저녁 돌봄";
@@ -2105,6 +2118,8 @@
         : (day && day.evening.kind === "need" ? ", 돌봄 미정"
           : (day && day.evening.kind === "plan" ? ", " + MEMBERS[day.evening.who].name + " 저녁 돌봄"
             : (day && day.evening.kind === "free" ? ", 저녁 여유" : ""))));
+      /* 가정보육인 날은 등원·하원 대신 '가정보육'으로 읽어요 */
+      if (HOME_CARE[date]) label = mdw(date) + ", " + HOME_CARE[date].label;
       return '<button class="tab" type="button" aria-pressed="' + selected + '" ' +
         'aria-label="' + label + '" data-date="' + date + '">' +
         '<span class="w">' + WD[parseDate(date).getDay()] + "</span>" +
@@ -2133,6 +2148,7 @@
     var rel = "";
     if (day && day.rel) rel = '<span class="rel">' + day.rel + "</span>";
     else if (st === "off") rel = '<span class="rel rel-quiet">' + DAYCARE_OFF[date].label + '</span>';
+    else if (st === "home") rel = '<span class="rel rel-quiet">' + HOME_CARE[date].label + '</span>';
     else if (st === "weekend") rel = '<span class="rel rel-quiet">주말</span>';
     else if (st === "pending") rel = '<span class="rel rel-quiet">등록 대기</span>';
     parts.push('<div class="day-head"><h2>' + longDate(date) + " (" + WD[parseDate(date).getDay()] + ")</h2>" + rel + "</div>");
@@ -2172,10 +2188,20 @@
         '<p class="care-note" style="margin:0">일정이 등록되면 돌봄이 필요한 날인지 바로 알려드려요.</p>' +
         "</section>");
     } else {
-      /* 등원 / 하원 — 누구든 🔄 변경으로 바꿀 수 있어요 */
-      parts.push('<section class="card" aria-label="등하원 담당">' +
-        '<div class="mini-row">' + miniCard(date, "drop") + miniCard(date, "pick") + "</div>" +
-        "</section>");
+      if (st === "home") {
+        /* 가정보육 — 등원·하원 대신 집에서 보낸다는 안내만 (사유는 적지 않아요) */
+        var hc = HOME_CARE[date];
+        parts.push('<section class="card care-free" aria-label="가정보육">' +
+          '<div class="card-head wrap"><span class="card-title"><span class="ico">' + hc.ico + '</span>' + hc.label + '</span>' +
+          '<span class="time-badge">등원·하원 없음</span></div>' +
+          '<p class="care-note" style="margin:0">' + hc.note + '<br>준비물·컨디션 메모는 아래에 남길 수 있어요.</p>' +
+          "</section>");
+      } else {
+        /* 등원 / 하원 — 누구든 🔄 변경으로 바꿀 수 있어요 */
+        parts.push('<section class="card" aria-label="등하원 담당">' +
+          '<div class="mini-row">' + miniCard(date, "drop") + miniCard(date, "pick") + "</div>" +
+          "</section>");
+      }
 
       /* 저녁 돌봄 */
       var ev = day.evening;
@@ -2273,7 +2299,19 @@
     var st = statusOf(date);
     var meal = MEALS[date];
     var off = DAYCARE_OFF[date];
+    var home = HOME_CARE[date];
     $("mealDateLine").textContent = mdw(date) + " · 만 1~2세반";
+
+    /* 가정보육인 날은 어린이집 식단이 없어요 */
+    if (home) {
+      $("mealDateLine").textContent = mdw(date) + " · " + home.label;
+      $("autoBadge").classList.remove("live");
+      $("mealBody").innerHTML =
+        '<div class="meal-pending"><span class="ico" aria-hidden="true">' + home.ico + "</span>" +
+          "<div><strong>" + home.label + " · 어린이집 식단 없음</strong>" +
+          "<span>오늘은 어린이집에 가지 않아 식단이 없어요.</span></div></div>";
+      return;
+    }
 
     /* 성탄절·가정학습주간처럼 어린이집에 가지 않는 날은 식단 대신 쉬는 날 안내 */
     if (off) {
