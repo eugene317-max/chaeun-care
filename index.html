@@ -656,8 +656,20 @@
     margin:20px 0 0;background:var(--card);border:1px solid rgba(240,226,211,.9);
     border-radius:24px;padding:14px 12px 13px;box-shadow:var(--shadow);
   }
-  .cal-head{display:flex;align-items:center;gap:8px;padding:1px 4px 9px}
+  .cal-head{display:flex;align-items:center;gap:8px;padding:1px 4px 9px;flex-wrap:wrap;row-gap:6px}
   .cal-head h2{margin:0;font-size:19.5px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+  /* 달 이동(‹ 이번 달 ›) — 2026년 11월 ~ 2027년 1월 */
+  .cal-title-group{display:flex;align-items:center;gap:2px;min-width:0}
+  .month-nav{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:28px;height:28px;padding:0 0 2px;border-radius:999px;border:1.2px solid var(--line);
+    background:#fff;color:var(--ink-soft);font-family:inherit;font-size:19px;font-weight:800;
+    line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .month-nav:hover{background:#FFFBF6}
+  .month-nav:active{transform:scale(.96)}
+  .month-nav:disabled{opacity:.3;cursor:default;transform:none}
+  .month-nav:focus-visible{outline:3px solid #F7B9A6;outline-offset:2px}
   .seg{margin-left:auto;display:flex;gap:2px;padding:3px;background:#F5EADF;border-radius:999px;flex:none}
   .seg-btn{
     border:none;background:transparent;font-family:inherit;font-size:14px;font-weight:800;
@@ -910,7 +922,7 @@
   <header class="hero">
     <div class="hero-top">
       <span class="pill daycare">🏫 놀이세상어린이집</span>
-      <span class="pill week">2026.11.25 – 12.31</span>
+      <span class="pill week">2026.11.25 – 2027.01.31</span>
     </div>
     <h1><span class="egg">🐣</span> 채은이 등하원<br>&amp; 식단 공유</h1>
 
@@ -955,7 +967,11 @@
 
   <section class="cal-card" aria-labelledby="calTitle">
     <div class="cal-head">
-      <h2 id="calTitle">2026년 11~12월</h2>
+      <div class="cal-title-group">
+        <button class="month-nav" type="button" id="monthPrev" aria-label="이전 달">‹</button>
+        <h2 id="calTitle">2026년 12월</h2>
+        <button class="month-nav" type="button" id="monthNext" aria-label="다음 달">›</button>
+      </div>
       <div class="cal-tools">
         <button class="today-btn" type="button" id="todayBtn" aria-label="오늘로 이동">오늘</button>
         <div class="seg" role="group" aria-label="보기 방식">
@@ -969,7 +985,7 @@
       <div class="cal-wd" aria-hidden="true">
         <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
       </div>
-      <div class="cal-grid" id="calGrid" role="group" aria-label="2026년 11월 22일부터 12월 달력, 일요일 시작"></div>
+      <div class="cal-grid" id="calGrid" role="group" aria-label="2026년 12월 달력, 일요일 시작"></div>
       <div class="cal-key">
         <span><i class="red"></i>돌봄 필요</span>
         <span><i class="ok-i">✓</i>확정</span>
@@ -1202,7 +1218,7 @@
   function mdw(s) { return md(s) + "(" + WD[parseDate(s).getDay()] + ")"; }
   function longDate(s) { var d = parseDate(s); return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
 
-  /* ── 등록된 일정 (11/25 ~ 12/24)
+  /* ── 등록된 일정 (11/25 ~ 2027-01-29)
        가족 모두에게 보이는 건 '누가 언제 채은이를 보는지'뿐이에요.
        민용 님 상세 일정은 이 파일이 아니라 서버(chaeun_care_schedules)에서
        엄마·아빠 계정일 때만 불러와 그립니다.
@@ -1217,6 +1233,13 @@
        12/25(금)은 성탄절 휴원, 12/28~12/31은 가정학습주간이라 등하원·돌봄을 넣지 않아요.
        12/16(수)·12/17(목)은 가정보육(HOME_CARE)이라 등원·하원 칸 대신 '가정보육'으로 보여줘요.
        12/17(목) 저녁은 유진이 직접 봐요(evening: free, who: yujin — 서버에 남은 옛 찜은 표시하지 않아요).
+       2027년 1월은 민용 님 오전 10:00 강의가 있는 16일(1/4~8·11~15·19·20·22·25·27·28)은 할머니가 등원하고,
+       오전 강의가 없는 1/18·21·26·29는 아빠가 등원해요.
+       하원은 모두 아빠인데, 오후 강의가 겹치는 1/5·13·19·28은 하원 담당을 비워 두어 '미정'이에요.
+       저녁 19:00~22:00 강의가 있는 1/5·7·12·14·18·19·21·26·28·29는 17:30부터 돌봄이 필요해요.
+       금요일 1/8·15·22는 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 보고,
+       1/29(금)은 민용 님 저녁 강의가 있어 돌봄이 필요해요.
+       1/1(금)은 신정 휴원이라 등하원·돌봄을 넣지 않아요(DAYCARE_OFF).
        (저녁 담당 기본값이 정해진 날 = kind: "plan". 가족이 🔄 변경으로 바꾸면 그 값이 우선해요.) ── */
   var BASE = {
     "2026-11-25": { rel: "", dropoff: "yujin", pickup: "yujin",
@@ -1284,14 +1307,74 @@
       memoExample: "오늘은 여유 있는 날 — 목욕 타월 하나 더 챙기기" },
     "2026-12-24": { rel: "동요대회", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
-      memoExample: "동요대회 날 — 저녁 돌봄 자리 확인해 주세요" }
+      memoExample: "동요대회 날 — 저녁 돌봄 자리 확인해 주세요" },
+    /* 2027년 1월 첫째 주 — 오전 10:00 강의가 있는 1/4·5·6·7·8은 할머니 등원,
+       1/5·7은 저녁 돌봄이 필요하고 1/5은 오후까지 강의가 있어 하원은 미정이에요.
+       1/8(금) 저녁은 아빠(민용) 담당이에요. */
+    "2027-01-04": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "1월 첫 주 시작 — 낮잠이불·여분 옷 챙기기" },
+    "2027-01-05": { rel: "", dropoff: "grandma", pickup: null,
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
+    "2027-01-06": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
+    "2027-01-07": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "오늘은 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-08": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "plan", who: "minyong" },
+      memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
+    /* 1월 둘째 주 — 1/13은 오후 강의가 있어 하원 미정, 1/15(금) 저녁은 아빠 담당 */
+    "2027-01-11": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "1월 둘째 주 시작 — 기저귀·물티슈 채워두기" },
+    "2027-01-12": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-13": { rel: "", dropoff: "grandma", pickup: null, evening: { kind: "free", who: "minyong" },
+      memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
+    "2027-01-14": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-15": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "plan", who: "minyong" },
+      memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
+    /* 1월 셋째 주 — 1/18은 오전 강의가 없어 아빠 등원, 1/19는 오후 강의가 있어 하원 미정 */
+    "2027-01-18": { rel: "", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "1월 셋째 주 시작 — 여분 옷·기저귀 채워두기" },
+    "2027-01-19": { rel: "", dropoff: "grandma", pickup: null,
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-20": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
+    "2027-01-21": { rel: "", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "오늘은 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-22": { rel: "", dropoff: "grandma", pickup: "minyong",
+      evening: { kind: "plan", who: "minyong" },
+      memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
+    /* 1월 넷째 주 — 1/26·29는 오전 강의가 없어 아빠 등원,
+       1/28은 오후까지 강의가 있어 하원 미정, 1/29(금)은 저녁 강의가 있어 돌봄이 필요해요 */
+    "2027-01-25": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "1월 넷째 주 시작 — 낮잠이불·여분 옷 챙기기" },
+    "2027-01-26": { rel: "", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
+    "2027-01-27": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
+      memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
+    "2027-01-28": { rel: "", dropoff: "grandma", pickup: null,
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-29": { rel: "", dropoff: "minyong", pickup: "minyong",
+      evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
+      memoExample: "저녁 돌봄 자리 확인해 주세요 — 주말 나들이 옷 미리 꺼내두기" }
   };
   /* 저녁 돌봄이 필요한 날(민용 님 19:00 강의 날)은 BASE 의 evening.kind 로 정해져요 */
   var NEED_DATES = Object.keys(BASE).filter(function (k) {
     return BASE[k].evening && BASE[k].evening.kind === "need";
   });
   var DEFAULT_DATE = "2026-11-25";   // 지난 날 기준 · 오늘이 달력 범위 밖일 때의 기본 날
-  var LAST_DATE = "2026-12-31";      // 달력에서 실제로 고를 수 있는 마지막 날
+  var LAST_DATE = "2027-01-31";      // 달력에서 실제로 고를 수 있는 마지막 날
 
   /* 오늘 날짜 — 기기 시간대와 상관없이 항상 한국 시간(Asia/Seoul) 기준으로 구해요 */
   function seoulToday() {
@@ -1497,7 +1580,7 @@
     }
   };
   /* 어린이집 쉬는 날 — 등하원·돌봄 대신 쉬는 날 안내를 보여줘요
-     12/25 성탄절 휴원, 12/28~12/31 가정학습주간(1/2까지) */
+     12/25 성탄절 휴원, 12/28~12/31 가정학습주간(1/2까지), 2027-01-01 신정 휴원 */
   var DAYCARE_OFF = {
     "2026-12-25": { label: "성탄절", ico: "🎄",
       note: "성탄절이라 어린이집이 쉬는 날이에요.<br>가족끼리 보내는 날이에요." },
@@ -1508,7 +1591,9 @@
     "2026-12-30": { label: "가정학습주간", ico: "🏠",
       note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
     "2026-12-31": { label: "가정학습주간", ico: "🏠",
-      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." }
+      note: "가정학습주간(12/28~1/2)이라 어린이집에 가지 않아요." },
+    "2027-01-01": { label: "신정", ico: "🎊",
+      note: "신정이라 어린이집이 쉬는 날이에요.<br>가족끼리 보내는 날이에요." }
   };
   /* 가정보육 — 어린이집에 가지 않고 집에서 보내는 날
      12/16(수)·12/17(목) 가정보육. 가족이 함께 보는 화면이라 사유는 적지 않고,
@@ -1522,24 +1607,32 @@
   var MEAL_MONTH_NOTE = "이 날 식단표는 아직 없어요";
   var PENDING_NOTICE = "민용 님 일정 확인 전 · 등록 대기";
 
-  /* ── 달력 셀: 일~토 요일 순서로 2026-11-22(일) ~ 2027-01-02(토), 6줄
-      11/22~11/28 · 11/29~12/5 · 12월 나머지 주가 한 줄씩 되게, 11/25 이전은 지난 날로 흐리게 ── */
-  var CELLS = (function () {
+  /* ── 달력: 달마다 일~토 6줄(42칸). 2026년 11월 ~ 2027년 1월을 ‹ › 로 넘겨 봐요
+      1일이 든 주의 일요일부터 시작하고, 고를 수 있는 범위(11/25 ~ 2027-01-31) 밖은 비워 둬요 ── */
+  var CAL_FIRST = "2026-11", CAL_LAST = "2027-01";
+  function ymOf(date) { return date.slice(0, 7); }
+  function monthIndex(ym) { var p = ym.split("-"); return (+p[0]) * 12 + (+p[1] - 1); }
+  function ymFromIndex(i) { return Math.floor(i / 12) + "-" + pad2(i % 12 + 1); }
+  function monthTitle(ym) { var p = ym.split("-"); return p[0] + "년 " + (+p[1]) + "월"; }
+  function monthCells(ym) {
+    var p = ym.split("-"), y = +p[0], m = +p[1];
+    var first = new Date(y, m - 1, 1);
+    var start = new Date(y, m - 1, 1 - first.getDay());
     var out = [];
     for (var i = 0; i < 42; i++) {
-      var d = new Date(2026, 10, 22 + i);
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
       var key = iso(d);
       out.push({
         date: key,
         d: d.getDate(),
         dow: d.getDay(),
-        inMonth: d.getMonth() === 11,
-        show: key >= "2026-11-22" && key <= "2026-12-31",
+        inMonth: d.getMonth() === m - 1,
+        show: key >= DEFAULT_DATE && key <= LAST_DATE,
         past: key < DEFAULT_DATE
       });
     }
     return out;
-  })();
+  }
 
   /* ── 주간 보기: 월요일~일요일 주 단위. '이번 주' 이름은 오늘을 기준으로 매번 다시 붙여요 ── */
   var WEEKS = [
@@ -1552,7 +1645,17 @@
     { range: "12/14–20",
       dates: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20"] },
     { range: "12/21–27",
-      dates: ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"] }
+      dates: ["2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"] },
+    { range: "12/28–1/3",
+      dates: ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"] },
+    { range: "1/4–10",
+      dates: ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"] },
+    { range: "1/11–17",
+      dates: ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"] },
+    { range: "1/18–24",
+      dates: ["2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22", "2027-01-23", "2027-01-24"] },
+    { range: "1/25–31",
+      dates: ["2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29", "2027-01-30", "2027-01-31"] }
   ];
   /* 그 주의 월요일 (주 이름을 오늘 기준으로 매길 때 써요) */
   function mondayOf(date) {
@@ -1591,7 +1694,8 @@
     memos: {},       // { "2026-11-30": [ { id, text, created_at } ] }
     current: INITIAL_DATE,
     view: "month",
-    week: Math.max(0, weekOf(INITIAL_DATE))
+    week: Math.max(0, weekOf(INITIAL_DATE)),
+    calMonth: ymOf(INITIAL_DATE)
   };
 
   /* state.slots → state.assign (저녁 돌봄) 맞추기 */
@@ -2062,7 +2166,13 @@
   }
 
   function renderCalendar() {
-    $("calGrid").innerHTML = CELLS.map(function (c) {
+    var cells = monthCells(state.calMonth);
+    $("calTitle").textContent = monthTitle(state.calMonth);
+    $("calGrid").setAttribute("aria-label", monthTitle(state.calMonth) + " 달력, 일요일 시작");
+    var mi = monthIndex(state.calMonth);
+    $("monthPrev").disabled = mi <= monthIndex(CAL_FIRST);
+    $("monthNext").disabled = mi >= monthIndex(CAL_LAST);
+    $("calGrid").innerHTML = cells.map(function (c) {
       if (!c.show) return '<span class="cell blank" aria-hidden="true"></span>';
       /* 지난 날(11/25 이전)은 흐리게만 보여주고 고를 수는 없어요 */
       if (c.past) {
@@ -2079,7 +2189,7 @@
       else ind = '<span class="slot"></span>';
 
       var cls = ["cell", st];
-      if (!c.inMonth && !BASE[c.date]) cls.push("out-month");
+      if (!c.inMonth) cls.push("out-month");
       if (c.date === TODAY) cls.push("today");
       if (sel) cls.push("sel");
       return '<button class="' + cls.join(" ") + '" type="button" data-date="' + c.date + '" ' +
@@ -2880,10 +2990,12 @@
 
   /* ── 이벤트 ── */
   function selectDate(date) {
-    if (state.current !== date) {
-      state.current = date;
-      renderAll();
-    }
+    var changed = state.current !== date || state.calMonth !== ymOf(date);
+    state.current = date;
+    state.calMonth = ymOf(date);
+    var w = weekOf(date);
+    if (w >= 0) state.week = w;
+    if (changed) renderAll();
     /* 고른 날짜의 상세가 화면 밖에 있으면 그 자리로 부드럽게 내려가요 */
     var head = document.querySelector("#dayPanel .day-head");
     if (!head) return;
@@ -2900,6 +3012,22 @@
     selectDate(btn.getAttribute("data-date"));
   });
 
+  /* 달 이동(‹ ›) — 2026년 11월 ~ 2027년 1월 */
+  function goMonth(delta) {
+    var i = monthIndex(state.calMonth) + delta;
+    if (i < monthIndex(CAL_FIRST) || i > monthIndex(CAL_LAST)) return;
+    state.calMonth = ymFromIndex(i);
+    if (ymOf(state.current) !== state.calMonth) {
+      var pick = ymOf(TODAY) === state.calMonth ? TODAY : (state.calMonth + "-01");
+      if (pick < DEFAULT_DATE) pick = DEFAULT_DATE;
+      if (pick > LAST_DATE) pick = LAST_DATE;
+      state.current = pick;
+    }
+    renderAll();
+  }
+  $("monthPrev").addEventListener("click", function () { goMonth(-1); });
+  $("monthNext").addEventListener("click", function () { goMonth(1); });
+
   $("tabs").addEventListener("click", function (e) {
     var btn = e.target.closest(".tab");
     if (!btn) return;
@@ -2909,7 +3037,7 @@
   /* 작은 '오늘' 버튼 — 다른 날·다른 주를 보고 있어도 오늘로 돌아와요 */
   $("todayBtn").addEventListener("click", function () {
     if (!TODAY_IN_RANGE) return;
-    var changed = state.current !== TODAY;
+    var changed = state.current !== TODAY || state.calMonth !== ymOf(TODAY);
     var w = weekOf(TODAY);
     if (w >= 0) state.week = w;
     selectDate(TODAY);
@@ -2931,6 +3059,7 @@
         if (vis.indexOf(base) < 0) base = vis[0];
         w = base;
         state.current = WEEKS[w].dates[0];
+        state.calMonth = ymOf(state.current);
       }
       state.week = w;
     }
@@ -2944,7 +3073,10 @@
     var i = +btn.getAttribute("data-week");
     if (i === state.week || !WEEKS[i]) return;
     state.week = i;
-    if (WEEKS[i].dates.indexOf(state.current) < 0) state.current = WEEKS[i].dates[0];
+    if (WEEKS[i].dates.indexOf(state.current) < 0) {
+      state.current = WEEKS[i].dates[0];
+      state.calMonth = ymOf(state.current);
+    }
     renderAll();
   });
 
@@ -3139,6 +3271,7 @@
     state.current = INITIAL_DATE;
     state.view = "month";
     state.week = Math.max(0, weekOf(INITIAL_DATE));
+    state.calMonth = ymOf(INITIAL_DATE);
     renderAll();
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
     toast("화면만 처음으로 돌렸어요 · 가족 찜·메모는 그대로예요");
