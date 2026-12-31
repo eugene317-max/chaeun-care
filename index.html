@@ -222,6 +222,7 @@
   }
   .card-title{font-size:19px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:7px;flex:none}
   .card-title .ico{font-size:19px}
+  .card-title svg{flex:none;display:block}
   .time-badge{
     flex:none;margin-left:auto;font-size:14.5px;font-weight:800;color:#8A6A3F;
     background:#FFF6E2;border:1px solid #F4E2B8;border-radius:999px;padding:5px 11px;white-space:nowrap;
@@ -231,6 +232,8 @@
 
   /* 등·하원 2단 */
   .mini-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  /* 하원 도움 필요인 날은 등원 미니 카드 하나만 폭 전체로 */
+  .mini-row.single{grid-template-columns:1fr}
   .mini{
     background:#FFFBF6;border:1.5px solid var(--line);border-radius:18px;padding:13px 13px 14px;
     display:flex;flex-direction:column;gap:8px;
@@ -1235,7 +1238,7 @@
        12/17(목) 저녁은 유진이 직접 봐요(evening: free, who: yujin — 서버에 남은 옛 찜은 표시하지 않아요).
        2027년 1월은 민용 님 오전 10:00 강의가 있는 16일(1/4~8·11~15·19·20·22·25·27·28)은 할머니가 등원하고,
        오전 강의가 없는 1/18·21·26·29는 아빠가 등원해요.
-       하원은 모두 아빠인데, 오후 강의가 겹치는 1/5·13·19·28은 하원 담당을 비워 두어 '미정'이에요.
+       하원은 모두 아빠인데, 1/5·13·19·28은 하원 도움 필요(pickup: "need")로 두어 가족이 빈자리 찜으로 맡아요.
        저녁 19:00~22:00 강의가 있는 1/5·7·12·14·18·19·21·26·28·29는 17:30부터 돌봄이 필요해요.
        금요일 1/8·15·22는 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 보고,
        1/29(금)은 민용 님 저녁 강의가 있어 돌봄이 필요해요.
@@ -1309,11 +1312,11 @@
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "동요대회 날 — 저녁 돌봄 자리 확인해 주세요" },
     /* 2027년 1월 첫째 주 — 오전 10:00 강의가 있는 1/4·5·6·7·8은 할머니 등원,
-       1/5·7은 저녁 돌봄이 필요하고 1/5은 오후까지 강의가 있어 하원은 미정이에요.
+       1/5·7은 저녁 돌봄이 필요하고 1/5은 하원 도움 필요예요.
        1/8(금) 저녁은 아빠(민용) 담당이에요. */
     "2027-01-04": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 첫 주 시작 — 낮잠이불·여분 옷 챙기기" },
-    "2027-01-05": { rel: "", dropoff: "grandma", pickup: null,
+    "2027-01-05": { rel: "", dropoff: "grandma", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
     "2027-01-06": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
@@ -1324,13 +1327,13 @@
     "2027-01-08": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
-    /* 1월 둘째 주 — 1/13은 오후 강의가 있어 하원 미정, 1/15(금) 저녁은 아빠 담당 */
+    /* 1월 둘째 주 — 1/13은 하원 도움 필요, 1/15(금) 저녁은 아빠 담당 */
     "2027-01-11": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 둘째 주 시작 — 기저귀·물티슈 채워두기" },
     "2027-01-12": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
-    "2027-01-13": { rel: "", dropoff: "grandma", pickup: null, evening: { kind: "free", who: "minyong" },
+    "2027-01-13": { rel: "", dropoff: "grandma", pickup: "need", evening: { kind: "free", who: "minyong" },
       memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
     "2027-01-14": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
@@ -1338,11 +1341,11 @@
     "2027-01-15": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
-    /* 1월 셋째 주 — 1/18은 오전 강의가 없어 아빠 등원, 1/19는 오후 강의가 있어 하원 미정 */
+    /* 1월 셋째 주 — 1/18은 오전 강의가 없어 아빠 등원, 1/19는 하원 도움 필요 */
     "2027-01-18": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "1월 셋째 주 시작 — 여분 옷·기저귀 채워두기" },
-    "2027-01-19": { rel: "", dropoff: "grandma", pickup: null,
+    "2027-01-19": { rel: "", dropoff: "grandma", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
     "2027-01-20": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
@@ -1354,7 +1357,7 @@
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
     /* 1월 넷째 주 — 1/26·29는 오전 강의가 없어 아빠 등원,
-       1/28은 오후까지 강의가 있어 하원 미정, 1/29(금)은 저녁 강의가 있어 돌봄이 필요해요 */
+       1/28은 하원 도움 필요, 1/29(금)은 저녁 강의가 있어 돌봄이 필요해요 */
     "2027-01-25": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 넷째 주 시작 — 낮잠이불·여분 옷 챙기기" },
     "2027-01-26": { rel: "", dropoff: "minyong", pickup: "minyong",
@@ -1362,7 +1365,7 @@
       memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
     "2027-01-27": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
-    "2027-01-28": { rel: "", dropoff: "grandma", pickup: null,
+    "2027-01-28": { rel: "", dropoff: "grandma", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
     "2027-01-29": { rel: "", dropoff: "minyong", pickup: "minyong",
@@ -2087,6 +2090,14 @@
     return slot === "care" ? true : s[slot] !== def;
   }
 
+  /* 하원 도움 필요(빈자리 찜) — BASE 의 pickup: "need" 로 표시해요.
+     기본 담당이 없어서(미정) 가족이 찜하면 chaeun_care_assignments 한 줄의
+     member 칸에 pick=<가족> 으로 저장돼요(등원·저녁과 같은 칸, 새 표가 필요 없어요). */
+  function needsPickup(date) {
+    var d = BASE[date];
+    return !!(d && d.pickup === "need");
+  }
+
   /* 등원/하원 미니 카드 — 제목 옆에 작은 🔄 변경 버튼 */
   function miniCard(date, slot) {
     var who = whoFor(date, slot);
@@ -2106,6 +2117,42 @@
           '<span class="em" aria-hidden="true">🔄</span>변경</button>' +
       "</div>" + body + note +
       "</div>";
+  }
+
+  /* 하원 도움 필요 카드 — 저녁 돌봄 필요 카드와 같은 결(빈자리 찜하기 → 찜 완료 · 🔄 변경 / ✕ 취소) */
+  function pickupCard(date) {
+    var who = whoFor(date, "pick");
+    if (!who) {
+      return '<section class="card care-need" aria-label="하원 도움 필요">' +
+        '<div class="card-head wrap"><span class="card-title">' + ICON.sunDown + "하원 도움 필요</span></div>" +
+        "<div>" + tbdChip() + "</div>" +
+        '<p class="care-note">아직 아무도 정하지 않았어요.<br>누구든 먼저 누르는 사람이 맡아요.</p>' +
+        '<button class="btn btn-primary" type="button" data-open-slot="pick" data-date="' + date + '">' +
+          '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<path d="M6.5 4.2h11a1.3 1.3 0 0 1 1.3 1.3v14.2c0 .5-.6.8-1 .5L12 15.6l-5.8 4.6c-.4.3-1 0-1-.5V5.5a1.3 1.3 0 0 1 1.3-1.3Z" ' +
+            'fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>' +
+          '찜하기</button>' +
+        "</section>";
+    }
+    var when = state.assignMeta[date] ? fmtStamp(state.assignMeta[date]) + "에 정했어요" : "가족 누구든 바꿀 수 있어요";
+    return '<section class="card care-done" aria-label="하원 확정">' +
+      '<div class="card-head wrap">' +
+        '<span class="card-title">' + ICON.sunDown + "하원</span>" +
+        '<div class="care-acts">' +
+          '<button class="mini-change" type="button" aria-label="하원 담당 바꾸기"' +
+            ' data-open-slot="pick" data-date="' + date + '">' +
+            '<span class="em" aria-hidden="true">🔄</span>변경</button>' +
+          '<button class="mini-change mini-cancel" type="button" aria-label="하원 찜 취소하기"' +
+            ' data-unpick="' + date + '">' +
+            '<span class="em" aria-hidden="true">✕</span>취소</button>' +
+        "</div>" +
+        '<span class="time-badge">가족이 정함</span>' +
+      "</div>" +
+      '<div class="done-row"><span class="badge-done"><span aria-hidden="true">✓</span> 찜 완료</span>' +
+        chip(who, true) + "</div>" +
+      '<p class="done-msg">' + MEMBERS[who].subj + "가 하원해요.</p>" +
+      '<p class="done-when">' + when + "</p>" +
+      "</section>";
   }
 
   /* 저녁 돌봄이 끝나는 때 — 시각이 아니라 '유진 퇴근 전까지'로 표기해요 */
@@ -2151,18 +2198,35 @@
     }).join(" · ") + '<span class="alert-time">' + timeRange(BASE[open[0]].evening) + "</span>";
   }
 
+  /* 달력에 보여 줄 날 상태 — 하원 도움 필요가 비어 있으면 need(빨강), 하원을 찜했으면 확정(ok)으로 보여요 */
+  function calStatusOf(date) {
+    var st = statusOf(date);
+    if (st === "off" || st === "home" || st === "weekend" || st === "pending") return st;
+    if (needsPickup(date)) {
+      if (!whoFor(date, "pick")) return "need";
+      return st === "need" ? "need" : "ok";
+    }
+    return st;
+  }
+
   /* ── 월간 달력 ── */
   function cellLabel(c, st) {
     var base = md(c.date) + "(" + WD[c.dow] + ")";
     if (c.date === TODAY) base = "오늘 " + base;
     if (st === "off") return base + " " + DAYCARE_OFF[c.date].label;
     if (st === "home") return base + " " + HOME_CARE[c.date].label;
-    if (st === "need") return base + " 돌봄 미정";
-    if (st === "ok") return base + " " + MEMBERS[state.assign[c.date]].name + " 돌봄 확정";
-    if (st === "plan") return base + " " + MEMBERS[BASE[c.date].evening.who].name + " 저녁 돌봄";
-    if (st === "free") return base + " 저녁 여유";
     if (st === "pending") return base + " 일정 등록 대기";
-    return base + " 주말";
+    var ev = statusOf(c.date);
+    var bits = [];
+    if (needsPickup(c.date)) {
+      var pw = whoFor(c.date, "pick");
+      bits.push(pw ? MEMBERS[pw].name + " 하원 확정" : "하원 도움 필요");
+    }
+    if (ev === "need") bits.push("돌봄 미정");
+    else if (ev === "ok") bits.push(MEMBERS[state.assign[c.date]].name + " 돌봄 확정");
+    else if (ev === "plan") bits.push(MEMBERS[BASE[c.date].evening.who].name + " 저녁 돌봄");
+    else if (ev === "free") bits.push("저녁 여유");
+    return base + (bits.length ? " " + bits.join(", ") : " 주말");
   }
 
   function renderCalendar() {
@@ -2179,7 +2243,7 @@
         return '<span class="cell past" aria-hidden="true"><span class="n">' + c.d +
           '</span><span class="slot"></span></span>';
       }
-      var st = statusOf(c.date);
+      var st = calStatusOf(c.date);
       var sel = c.date === state.current;
       var ind;
       if (st === "need") ind = '<span class="slot"><span class="dot" aria-hidden="true"></span></span>';
@@ -2216,21 +2280,23 @@
     $("tabs").innerHTML = days.map(function (date) {
       var day = BASE[date];
       var selected = date === state.current;
+      var pickWho = needsPickup(date) ? whoFor(date, "pick") : null;
+      var pickOpen = needsPickup(date) && !pickWho;
+      var evOpen = day && day.evening.kind === "need" && !state.assign[date];
       var flag = "";
-      if (day && day.evening.kind === "need") {
-        flag = state.assign[date]
-          ? '<span class="flag ok" aria-hidden="true"></span>'
-          : '<span class="flag" aria-hidden="true"></span>';
-      } else if (day && day.evening.kind === "plan") {
+      if (evOpen || pickOpen) flag = '<span class="flag" aria-hidden="true"></span>';
+      else if ((day && (day.evening.kind === "need" || day.evening.kind === "plan")) || pickWho) {
         flag = '<span class="flag ok" aria-hidden="true"></span>';
       }
       /* 서버에 남은 옛 찜이 있어도, 돌봄이 필요한 날(need·plan)에만 '돌봄 확정'으로 읽어요 */
-      var cares = day && (day.evening.kind === "need" || day.evening.kind === "plan");
-      var label = mdw(date) + (cares && state.assign[date]
-        ? ", " + MEMBERS[state.assign[date]].name + " 돌봄 확정"
-        : (day && day.evening.kind === "need" ? ", 돌봄 미정"
-          : (day && day.evening.kind === "plan" ? ", " + MEMBERS[day.evening.who].name + " 저녁 돌봄"
-            : (day && day.evening.kind === "free" ? ", 저녁 여유" : ""))));
+      var bits = [];
+      if (needsPickup(date)) bits.push(pickWho ? MEMBERS[pickWho].name + " 하원 확정" : "하원 도움 필요");
+      if (day && (day.evening.kind === "need" || day.evening.kind === "plan") && state.assign[date]) {
+        bits.push(MEMBERS[state.assign[date]].name + " 돌봄 확정");
+      } else if (day && day.evening.kind === "need") bits.push("돌봄 미정");
+      else if (day && day.evening.kind === "plan") bits.push(MEMBERS[day.evening.who].name + " 저녁 돌봄");
+      else if (day && day.evening.kind === "free") bits.push("저녁 여유");
+      var label = mdw(date) + (bits.length ? ", " + bits.join(", ") : "");
       /* 가정보육인 날은 등원·하원 대신 '가정보육'으로 읽어요 */
       if (HOME_CARE[date]) label = mdw(date) + ", " + HOME_CARE[date].label;
       return '<button class="tab" type="button" aria-pressed="' + selected + '" ' +
@@ -2309,6 +2375,12 @@
           '<span class="time-badge">등원·하원 없음</span></div>' +
           '<p class="care-note" style="margin:0">' + hc.note + '<br>준비물·컨디션 메모는 아래에 남길 수 있어요.</p>' +
           "</section>");
+      } else if (needsPickup(date)) {
+        /* 하원 도움 필요 — 등원은 미니 카드, 하원은 빈자리 찜 카드(저녁 돌봄 필요와 같은 결)로 보여줘요 */
+        parts.push('<section class="card" aria-label="등원 담당">' +
+          '<div class="mini-row single">' + miniCard(date, "drop") + "</div>" +
+          "</section>");
+        parts.push(pickupCard(date));
       } else {
         /* 등원 / 하원 — 누구든 🔄 변경으로 바꿀 수 있어요 */
         parts.push('<section class="card" aria-label="등하원 담당">' +
@@ -2933,6 +3005,8 @@
         subTail = info.evening.kind === "plan"
           ? " · 유진 저녁 일정 있음"
           : " · " + timeRange(info.evening);
+      } else if (slot === "pick" && needsPickup(date)) {
+        subTail = " · 하원 도움 필요";
       }
       sub.textContent = mdw(date) + " " + SLOT_LABEL[slot] + subTail;
     }
@@ -2951,7 +3025,8 @@
     }).join("");
     /* 기본값에서 바꿔 둔 자리라면, 언제든 기본값(또는 미정)으로 돌릴 수 있게 해요 */
     if (slot !== "care" && isChanged(date, slot)) {
-      var backNm = def ? "기본값(" + MEMBERS[def].name + ")으로 되돌리기" : "미정으로 되돌리기";
+      var backNm = def ? "기본값(" + MEMBERS[def].name + ")으로 되돌리기"
+        : (slot === "pick" && needsPickup(date) ? "하원 도움 필요로 되돌리기" : "미정으로 되돌리기");
       var backRole = def ? SLOT_LABEL[slot] + "을 원래대로 둘 때" : "아무도 정하지 않은 상태로";
       html += '<button class="pick revert" type="button" data-revert="' + slot + '" data-date="' + date + '">' +
         '<span class="face" aria-hidden="true">↩️</span>' +
@@ -3094,6 +3169,14 @@
       toast(pv && pv.evening && pv.evening.kind === "plan"
         ? "바꾼 담당을 되돌렸어요 · 다시 " + MEMBERS[pv.evening.who].name + "가 봐요"
         : "찜을 취소했어요 · 다시 미정이에요");
+      return;
+    }
+    var unp = e.target.closest("[data-unpick]");
+    if (unp) {
+      var uDate = unp.getAttribute("data-unpick");
+      if (!needsPickup(uDate) || !whoFor(uDate, "pick")) return;
+      doSetSlot(uDate, "pick", null);
+      toast("하원 찜을 취소했어요 · 다시 하원 도움 필요");
     }
   });
 
@@ -3108,7 +3191,7 @@
       doSetSlot(rDate, rSlot, null);
       toast(SLOT_LABEL[rSlot] + (def
         ? "을 기본값(" + MEMBERS[def].name + ")으로 되돌렸어요 ✓"
-        : "을 미정으로 되돌렸어요 ✓"));
+        : (rSlot === "pick" && needsPickup(rDate) ? "을 하원 도움 필요로 되돌렸어요 ✓" : "을 미정으로 되돌렸어요 ✓")));
       return;
     }
     var btn = e.target.closest(".pick");
@@ -3129,6 +3212,10 @@
       toast(prev && prev !== m
         ? MEMBERS[prev].name + " → " + MEMBERS[m].name + ", 바꿨어요 ✓"
         : MEMBERS[m].subj + " 돌봄을 맡았어요 ✓");
+    } else if (slot === "pick" && needsPickup(date)) {
+      toast(prev && prev !== m
+        ? "하원: " + MEMBERS[prev].name + " → " + MEMBERS[m].name + ", 바꿨어요 ✓"
+        : MEMBERS[m].subj + "가 하원을 맡았어요 ✓");
     } else {
       toast(prev && prev !== m
         ? SLOT_LABEL[slot] + ": " + MEMBERS[prev].name + " → " + MEMBERS[m].name + ", 바꿨어요 ✓"
