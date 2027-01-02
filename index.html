@@ -1236,8 +1236,8 @@
        12/25(금)은 성탄절 휴원, 12/28~12/31은 가정학습주간이라 등하원·돌봄을 넣지 않아요.
        12/16(수)·12/17(목)은 가정보육(HOME_CARE)이라 등원·하원 칸 대신 '가정보육'으로 보여줘요.
        12/17(목) 저녁은 유진이 직접 봐요(evening: free, who: yujin — 서버에 남은 옛 찜은 표시하지 않아요).
-       2027년 1월은 민용 님 오전 10:00 강의가 있는 16일(1/4~8·11~15·19·20·22·25·27·28)은 할머니가 등원하고,
-       오전 강의가 없는 1/18·21·26·29는 아빠가 등원해요.
+       2027년 1월은 아빠 오전 10:00 강의가 오프라인인 8일(1/4·6·8·11·20·22·25·27)은 할머니가 등원하고,
+       오전 10:00 온라인 강의 8일(1/5·7·12·13·14·15·19·28)과 오전 강의가 없는 1/18·21·26·29는 아빠가 등원해요.
        하원은 모두 아빠인데, 1/5·13·19·28은 하원 도움 필요(pickup: "need")로 두어 가족이 빈자리 찜으로 맡아요.
        저녁 19:00~22:00 강의가 있는 1/5·7·12·14·18·19·21·26·28·29는 17:30부터 돌봄이 필요해요.
        금요일 1/8·15·22는 유진이 저녁 일정이 있어 저녁은 아빠(민용)가 보고,
@@ -1311,43 +1311,45 @@
     "2026-12-24": { rel: "동요대회", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "동요대회 날 — 저녁 돌봄 자리 확인해 주세요" },
-    /* 2027년 1월 첫째 주 — 오전 10:00 강의가 있는 1/4·5·6·7·8은 할머니 등원,
+    /* 2027년 1월 첫째 주 — 오프라인 오전 10:00 강의가 있는 1/4·6·8은 할머니 등원,
+       온라인 오전 10:00 강의가 있는 1/5·7은 아빠 등원이에요.
        1/5·7은 저녁 돌봄이 필요하고 1/5은 하원 도움 필요예요.
        1/8(금) 저녁은 아빠(민용) 담당이에요. */
     "2027-01-04": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 첫 주 시작 — 낮잠이불·여분 옷 챙기기" },
-    "2027-01-05": { rel: "", dropoff: "grandma", pickup: "need",
+    "2027-01-05": { rel: "", dropoff: "minyong", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
     "2027-01-06": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
-    "2027-01-07": { rel: "", dropoff: "grandma", pickup: "minyong",
+    "2027-01-07": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "오늘은 저녁 돌봄 자리 확인해 주세요" },
     "2027-01-08": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
-    /* 1월 둘째 주 — 1/13은 하원 도움 필요, 1/15(금) 저녁은 아빠 담당 */
+    /* 1월 둘째 주 — 1/11은 할머니 등원, 온라인 오전 강의가 있는 1/12~15는 아빠 등원,
+       1/13은 하원 도움 필요, 1/15(금) 저녁은 아빠 담당 */
     "2027-01-11": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 둘째 주 시작 — 기저귀·물티슈 채워두기" },
-    "2027-01-12": { rel: "", dropoff: "grandma", pickup: "minyong",
+    "2027-01-12": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
-      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
-    "2027-01-13": { rel: "", dropoff: "grandma", pickup: "need", evening: { kind: "free", who: "minyong" },
+      memoExample: "아빠 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-13": { rel: "", dropoff: "minyong", pickup: "need", evening: { kind: "free", who: "minyong" },
       memoExample: "오늘은 여유 있는 날 — 저녁은 집밥으로" },
-    "2027-01-14": { rel: "", dropoff: "grandma", pickup: "minyong",
+    "2027-01-14": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
-      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
-    "2027-01-15": { rel: "", dropoff: "grandma", pickup: "minyong",
+      memoExample: "아빠 등원 — 저녁 돌봄 자리 확인해 주세요" },
+    "2027-01-15": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
-    /* 1월 셋째 주 — 1/18은 오전 강의가 없어 아빠 등원, 1/19는 하원 도움 필요 */
+    /* 1월 셋째 주 — 1/18·19는 아빠 등원(1/18은 오전 강의 없음, 1/19는 온라인 오전 강의), 1/19는 하원 도움 필요 */
     "2027-01-18": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "1월 셋째 주 시작 — 여분 옷·기저귀 채워두기" },
-    "2027-01-19": { rel: "", dropoff: "grandma", pickup: "need",
+    "2027-01-19": { rel: "", dropoff: "minyong", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
-      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+      memoExample: "아빠 등원 — 저녁 돌봄 자리 확인해 주세요" },
     "2027-01-20": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
     "2027-01-21": { rel: "", dropoff: "minyong", pickup: "minyong",
@@ -1356,7 +1358,8 @@
     "2027-01-22": { rel: "", dropoff: "grandma", pickup: "minyong",
       evening: { kind: "plan", who: "minyong" },
       memoExample: "아빠가 저녁 봐요 — 주말 나들이 옷 미리 꺼내두기" },
-    /* 1월 넷째 주 — 1/26·29는 오전 강의가 없어 아빠 등원,
+    /* 1월 넷째 주 — 1/25는 할머니 등원, 1/28은 온라인 오전 강의가 있어 아빠 등원,
+       1/26·29는 오전 강의가 없어 아빠 등원이에요.
        1/28은 하원 도움 필요, 1/29(금)은 저녁 강의가 있어 돌봄이 필요해요 */
     "2027-01-25": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "1월 넷째 주 시작 — 낮잠이불·여분 옷 챙기기" },
@@ -1365,9 +1368,9 @@
       memoExample: "여분 기저귀·물티슈 채워두기 · 저녁 돌봄 자리 확인" },
     "2027-01-27": { rel: "", dropoff: "grandma", pickup: "minyong", evening: { kind: "free", who: "minyong" },
       memoExample: "할머니 등원 — 준비물 미리 현관에 두기" },
-    "2027-01-28": { rel: "", dropoff: "grandma", pickup: "need",
+    "2027-01-28": { rel: "", dropoff: "minyong", pickup: "need",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
-      memoExample: "할머니 등원 — 저녁 돌봄 자리 확인해 주세요" },
+      memoExample: "아빠 등원 — 저녁 돌봄 자리 확인해 주세요" },
     "2027-01-29": { rel: "", dropoff: "minyong", pickup: "minyong",
       evening: { kind: "need", start: "17:30", endLabel: "유진 퇴근 전까지" },
       memoExample: "저녁 돌봄 자리 확인해 주세요 — 주말 나들이 옷 미리 꺼내두기" }
